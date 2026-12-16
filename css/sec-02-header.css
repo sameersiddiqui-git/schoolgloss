@@ -82,7 +82,7 @@
 
 /* mobile menu */
 .s-hdr__mobile{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--purple-100);
-  box-shadow:0 24px 40px -20px rgba(23,0,56,.25);max-height:calc(100vh - 70px);overflow:auto;
+  box-shadow:0 24px 40px -20px rgba(23,0,56,.25);max-height:calc(100vh - 70px);overflow:auto;overscroll-behavior:contain;
   padding:8px var(--gutter) 24px;opacity:0;transform:translateY(-12px);transition:opacity .25s var(--ease-out),transform .4s var(--ease-out)}
 .s-hdr__mobile.is-open{opacity:1;transform:none}
 .s-hdr__mlist>li{border-bottom:1px solid var(--purple-50);opacity:0;transform:translateY(-8px);

@@ -20,7 +20,7 @@
 .s-size__ph{position:absolute;left:7.5%;bottom:7%;background:#fff}
 .s-size__note{background:var(--purple-50)}
 /* placeholder chips shrink with the card (400px card = Figma 13px/1.5) so they never poke out of a narrower card */
-.s-size__ph,.s-size__note{max-width:100%;font-size:clamp(10px,3.25cqi,13px);letter-spacing:clamp(.5px,.375cqi,1.5px)}
+.s-size__ph,.s-size__note{max-width:100%;font-size:clamp(12px,3.25cqi,13px);letter-spacing:clamp(.5px,.375cqi,1.5px)}
 .s-size__ph{max-width:85%}
 .s-size__txt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 8px 0}
 .s-size__txt h3{font:italic 800 30px/34px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
@@ -35,16 +35,17 @@
 }
 /* tablet: two up, the third card centred under them (no lonely card hugging the left) */
 @media (max-width:960px){
-  .s-size__cards{grid-template-columns:repeat(2,minmax(0,400px))}
-  .s-size__card:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 12px);max-width:400px}
+  .s-size__cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .s-size__txt h3{font-size:22px;line-height:26px}
 }
 @media (max-width:700px){
   .s-size{padding:32px var(--gutter) 80px;gap:36px}
   .s-size__cards{grid-template-columns:minmax(0,400px)}
-  .s-size__card:last-child:nth-child(odd){width:auto;justify-self:stretch}
   .s-size__label{font-size:56px;line-height:64px}
   .s-size__tile{width:60px;height:60px;border-radius:14px}
   .s-size__tile img{width:34px;height:34px}
   .s-size__tri{width:110px;top:-40px}
   .s-size__txt h3{font-size:26px;line-height:30px}
 }
+/* narrow cards (3-up on tablet): chips may wrap onto two lines instead of running out of the card */
+@media (max-width:1100px){.s-size__ph,.s-size__note{white-space:normal;text-align:center;border-radius:16px}}

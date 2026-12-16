@@ -14,7 +14,7 @@
 /* ---------- Table card ---------- */
 .s-clean__card{flex:0 1 700px;min-width:0;background:var(--white);border-radius:32px;overflow:hidden}
 .s-clean__table{width:100%;border-collapse:collapse;table-layout:fixed}
-.s-clean__c-us{width:260px}.s-clean__c-ing{width:200px}.s-clean__c-them{width:240px}
+.s-clean__c-us{width:37.15%}.s-clean__c-ing{width:28.55%}.s-clean__c-them{width:34.3%}  /* = 260 | 200 | 240 at 700px, and they scale when the card shrinks */
 .s-clean__table th,.s-clean__table td{padding:20px 24px;text-align:left;vertical-align:top;font:400 16px/26px var(--f-body)}
 
 /* Header: all three headings Alegreya ExtraBold 24/30, vertically centred */
@@ -75,8 +75,8 @@
 }
 @media (max-width:1180px){
   .s-clean__in{flex-direction:column;align-items:stretch;padding:88px var(--gutter);gap:48px}
-  .s-clean__copy{flex:none;width:100%;max-width:700px;align-self:center}
-  .s-clean__card{flex:none;width:100%;max-width:700px;align-self:center}
+  .s-clean__copy{flex:none;width:100%;max-width:700px;align-self:flex-start}
+  .s-clean__card{flex:none;width:100%;max-width:none}
 }
 @media (max-width:640px){
   .s-clean__in{padding:72px 20px;gap:40px}

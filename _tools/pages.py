@@ -1,5 +1,5 @@
 """Page manifest: which sections make up each page (announcement + header and join + footer are added by build.py)."""
-SITE = {'name': 'The School Gloss Company'}
+SITE = {'name': 'The School Gloss Company', 'url': 'https://sameersiddiqui-git.github.io/schoolgloss/'}  # change url when the real domain is live
 
 PAGES = {
     'index': dict(
@@ -31,7 +31,7 @@ PAGES = {
     'pencil-charm': dict(
         title='The Pencil Charm', nav='shop',
         desc='The Pencil Charm: a clip-on holder shaped like a pencil that keeps your School Gloss on your backpack, $5.49.',
-        sections=['pdp-pencil-charm', 'pdp-details', '15b-sizeit', 'pdp-more']),
+        sections=['pdp-pencil-charm', '15b-sizeit', 'pdp-more']),
     'gift-sets': dict(
         title='Gift sets', nav='gifts',
         desc='School Gloss gift sets: the Gift-Tin with two pencil glosses and play foam, $19.99 this holiday.',

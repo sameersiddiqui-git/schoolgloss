@@ -31,6 +31,7 @@
 
 /* Sticker pile (1440 × 420 stage, items placed with Figma's own transform: origin = rotated top-left corner) */
 .s-foot__pile-wrap{position:relative;z-index:1;margin-top:-40px}
+.s-foot__pile.stage{max-width:none}  /* with data-grow it scales past 1440 to reach both edges */
 .s-foot__drop{position:absolute;width:0;height:0}
 .s-foot__shape{position:absolute;left:0;top:0;transform-origin:0 0}
 .s-foot__wig{width:100%;height:100%;transition:transform .5s var(--ease-spring)}

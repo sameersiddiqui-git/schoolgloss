@@ -31,12 +31,12 @@
 .s-faq__q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 10px;text-align:left;cursor:pointer}
 .s-faq__q-txt{font:700 24px/30px var(--f-display);color:var(--ink);max-width:700px;transition:color .25s,transform .45s var(--ease-spring)}
 .s-faq__q button:hover .s-faq__q-txt{color:var(--purple-500);transform:translateX(6px)}
-.s-faq__icon{position:relative;flex:none;width:40px;height:35px;transition:transform .6s var(--ease-spring)}
+.s-faq__icon{position:relative;flex:none;width:40px;height:35px;transform:rotate(180deg);transition:transform .6s var(--ease-spring)}
 .s-faq__icon img{position:absolute;inset:0;width:40px;height:35px;transition:opacity .3s}
 .s-faq__icon-open{opacity:0}
-.s-faq__q button:hover .s-faq__icon{transform:translateY(-4px) scale(1.08)}
-.is-open .s-faq__icon{transform:rotate(180deg)}
-.is-open .s-faq__q button:hover .s-faq__icon{transform:rotate(180deg) translateY(4px) scale(1.08)}
+.s-faq__q button:hover .s-faq__icon{transform:rotate(180deg) translateY(-4px) scale(1.08)}
+.is-open .s-faq__icon{transform:none}
+.is-open .s-faq__q button:hover .s-faq__icon{transform:translateY(-4px) scale(1.08)}
 .is-open .s-faq__icon-open{opacity:1}
 .is-open .s-faq__icon-closed{opacity:0}
 
@@ -71,3 +71,5 @@
   .s-faq__q button{padding:20px 0 8px}
   .s-faq__item{padding-bottom:12px}
 }
+/* stacked: questions first, the "Still curious?" card after them (it pushed the first question ~1500px down on phones) */
+@media (max-width:900px){.s-faq__side{display:contents}.s-faq__eyebrow,.s-faq__title{order:0}.s-faq__list{order:1}.s-faq__card{order:2;margin-top:40px}}

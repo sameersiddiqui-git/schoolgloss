@@ -27,6 +27,7 @@
   .a-hero__title{font-size:clamp(52px,5.6vw,84px);line-height:1.05}
   .a-hero__art{width:min(800px,52vw);height:calc(min(800px,52vw) * .95)}
   .a-hero__in{min-height:min(760px,50vw + 80px)}
+  .a-hero__shape--wave{display:none}  /* sat on the intro text at 900-1400 */
 }
 @media (max-width:900px){
   .a-hero__in{grid-template-columns:minmax(0,1fr);min-height:0}

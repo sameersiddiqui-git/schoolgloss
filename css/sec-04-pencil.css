@@ -66,7 +66,7 @@
 .s-pen__spec dt{font:800 12px/16px var(--f-body);letter-spacing:.96px}
 .s-pen__spec dd{margin:0;font:400 24px/30px var(--f-anton);letter-spacing:.24px;white-space:nowrap}
 .s-pen__free{margin-top:16px;font:800 12px/16px var(--f-body);letter-spacing:.96px;text-transform:uppercase}
-.s-pen__buy{display:flex;gap:12px;align-items:center;margin-top:26px}
+.s-pen__buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .s-pen__qty{display:flex;align-items:center;justify-content:space-between;width:116px;height:52px;padding:0 6px;flex:none;
   border:1.5px solid var(--ink);border-radius:999px}
 .s-pen__step{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;transition:background-color .2s,transform .3s var(--ease-spring)}
@@ -77,7 +77,7 @@
 .s-pen__qval{min-width:14px;text-align:center;font:800 17px/23px var(--f-body);font-variant-numeric:tabular-nums}
 .s-pen__qval.is-tick{animation:s-pen-tick .35s var(--ease-spring)}
 @keyframes s-pen-tick{0%{transform:translateY(var(--ty,-8px));opacity:0}100%{transform:none;opacity:1}}
-.s-pen__add{flex:1 1 0;min-width:0;height:52px;padding:0 20px;justify-content:flex-start;letter-spacing:.2px;line-height:20px;box-shadow:none}
+.s-pen__add{flex:1 1 0;min-width:max-content;height:52px;padding:0 20px;justify-content:flex-start;letter-spacing:.2px;line-height:20px;box-shadow:none}
 .s-pen__add:hover{box-shadow:0 12px 24px -12px rgba(255,0,207,.7)}
 .s-pen__addtxt{display:inline-block;white-space:nowrap}
 .s-pen__add.is-added .s-pen__addtxt{animation:s-pen-tick .4s var(--ease-spring)}
@@ -142,3 +142,5 @@
 
 /* bag tab stays pinned to the right edge at every width (Figma), just smaller on small screens */
 @media (max-width:760px){.s-pen__tab{scale:.46;bottom:10px}}
+/* 1101-1340: tighter stepper + pill padding so "Add to bag — $9.99" stays on the stepper's row as long as it can */
+@media (min-width:1101px) and (max-width:1340px){.s-pen__qty{width:100px}.s-pen__add{padding:0 16px;justify-content:center}}

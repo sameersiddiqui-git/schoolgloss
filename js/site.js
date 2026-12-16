@@ -3,10 +3,10 @@
    Checkout is not connected yet: the bag page says so plainly. */
 (function () {
   const PRODUCTS = {
-    'the-pencil':         { name: 'The Pencil', sub: 'Strawberry · lip gloss pencil', price: 9.99,  img: 'assets/07-hype/p-pencil.png',     url: 'the-pencil.html' },
-    'watermelon-shimmer': { name: 'Watermelon Shimmer', sub: 'Watermelon · shimmer', price: 10.99, img: 'assets/07-hype/p-watermelon.png', url: 'watermelon-shimmer.html' },
-    'tiny-tins':          { name: 'Tiny Tins', sub: '3 flavours', price: 12.99, img: 'assets/07-hype/p-tins.png',       url: 'tiny-tins.html' },
-    'pencil-charm':       { name: 'Pencil Charm', sub: 'Clip-on holder', price: 5.49,  img: 'assets/07-hype/p-charm.png',      url: 'pencil-charm.html' },
+    'the-pencil':         { name: 'The Pencil', sub: 'Strawberry · lip gloss pencil', price: 9.99,  img: 'assets/07-hype/p-pencil.webp',     url: 'the-pencil.html' },
+    'watermelon-shimmer': { name: 'Watermelon Shimmer', sub: 'Watermelon · shimmer', price: 10.99, img: 'assets/07-hype/p-watermelon.webp', url: 'watermelon-shimmer.html' },
+    'tiny-tins':          { name: 'Tiny Tins', sub: '3 flavours', price: 12.99, img: 'assets/07-hype/p-tins.webp',       url: 'tiny-tins.html' },
+    'pencil-charm':       { name: 'Pencil Charm', sub: 'Clip-on holder', price: 5.49,  img: 'assets/07-hype/p-charm.webp',      url: 'pencil-charm.html' },
     'gift-tin':           { name: 'The Gift-Tin', sub: 'Two pencil glosses + play foam', price: 19.99, img: 'assets/05-gift/gift-tins.webp', url: 'gift-sets.html' }
   };
   const ALIAS = { 'the pencil': 'the-pencil', 'watermelon': 'watermelon-shimmer', 'watermelon shimmer': 'watermelon-shimmer',

@@ -15,7 +15,7 @@
 
 /* Page hero (same language as the About hero A1: lilac field, ink pill, big italic headline, ▲ art) */
 .p-hero{position:relative;overflow:hidden;background:var(--purple-50)}
-.p-hero--wave{background:var(--wave-50)}
+.p-hero--wave{background:var(--purple-50)}  /* all page heroes share the lilac (FAQ/legal/shipping were near-white) */
 .p-hero--pink{background:var(--pink-50)}
 .p-hero__in{position:relative;max-width:var(--design-w);margin-inline:auto;padding:88px 100px 96px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center;min-height:460px}
 .p-hero__in--solo{grid-template-columns:minmax(0,860px)}
@@ -49,7 +49,7 @@
 .card{background:#fff;border-radius:28px;padding:28px;box-shadow:0 18px 40px -10px rgba(105,0,255,.08)}
 .card--lilac{background:var(--purple-50);box-shadow:none}
 .card--pink{background:var(--pink-50);box-shadow:none}
-.card h3{font:italic 800 28px/32px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
+.card h3,.card .ct__sub{font:italic 800 28px/32px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
 .card p:not(.pill):not(.note){font:400 16px/26px var(--f-body);color:var(--ink)}
 .card>*+*{margin-top:10px}
 .grid{display:grid;gap:24px}

@@ -37,12 +37,16 @@ def build(pid, cfg):
                 p = f'{kind}/sec-{name}.{kind}'
                 if os.path.exists(os.path.join(R, p)) and p not in lst:
                     lst.append(p)
-    html = '\n'.join(body)
+    # landmarks: announcement + header sit before <main>, the footer after it (screen readers can jump straight to content)
+    n_top = len(TOP); has_foot = secs[-1] == '18-footer'
+    top_html = '\n'.join(body[:n_top]); foot_html = body[-1] if has_foot else ''
+    html = '\n'.join(body[n_top:len(body) - (1 if has_foot else 0)])
     # cache-bust local images too (CSS/JS already carry ?v=): a changed asset with the same name shows up without a hard refresh
-    html = re.sub(r'((?:src|href)=")(assets/[^"?#]+)"', lambda m: f'{m.group(1)}{m.group(2)}?v={v}"', html)
+    bust = lambda h: re.sub(r'((?:src|href)=")(assets/[^"?#]+)"', lambda m: f'{m.group(1)}{m.group(2)}?v={v}"', h)
+    html, top_html, foot_html = bust(html), bust(top_html), bust(foot_html)
     nav = cfg.get('nav', pid)
-    html = html.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
-    html = html.replace('{{page}}', pid)
+    fix = lambda h: h.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"').replace('{{page}}', pid)
+    html, top_html, foot_html = fix(html), fix(top_html), fix(foot_html)
     tpl = read('_tools/page.tpl.html')
     title = cfg['title'] if pid == 'index' else f"{cfg['title']} · {SITE['name']}"
     out = (tpl.replace('{{title}}', title)
@@ -50,7 +54,11 @@ def build(pid, cfg):
               .replace('{{page}}', pid)
               .replace('<!--CSS-->', '\n'.join(f'<link rel="stylesheet" href="{p}?v={v}">' for p in css))
               .replace('<!--JS-->', '\n'.join(f'<script src="{p}?v={v}"></script>' for p in js))
+              .replace('<!--TOP-->', top_html)
               .replace('<!--SECTIONS-->', html)
+              .replace('<!--FOOT-->', foot_html)
+              .replace('{{url}}', SITE['url'] + ('' if pid == 'index' else pid + '.html'))
+              .replace('{{base}}', SITE['url'])
               .replace('{{v}}', v))
     leftover = re.findall(r'\{\{[a-z]+\}\}', out)
     if leftover:

@@ -26,7 +26,7 @@
 .bag__empty h2{font:italic 900 40px/46px var(--f-display);color:var(--ink)}
 .bag__empty p{font:400 17px/28px var(--f-body)}
 .bag__empty-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.bag__side{display:grid;gap:20px;position:sticky;top:110px}
+.bag__side{display:grid;gap:20px;position:sticky;top:110px;align-items:start}
 .bag__summary h2,.bag__account h2{font:italic 800 28px/32px var(--f-display);color:var(--ink)}
 .bag__totals{margin:14px 0 0;display:grid;gap:10px}
 .bag__totals div{display:flex;justify-content:space-between;font:600 16px/24px var(--f-body)}

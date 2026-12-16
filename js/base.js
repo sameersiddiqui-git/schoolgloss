@@ -21,7 +21,8 @@
 
   // .stage scaling: --k = min(1, available width / 1440)
   function stageScale() {
-    SG.$$('.stage').forEach(s => s.style.setProperty('--k', Math.min(1, s.parentElement.clientWidth / 1440)));
+    // data-grow: also scales UP past 1440 (the footer pile reaches both edges on big screens)
+    SG.$$('.stage').forEach(s => { const k = s.parentElement.clientWidth / 1440; s.style.setProperty('--k', s.hasAttribute('data-grow') ? k : Math.min(1, k)); });
   }
   // Duplicate marquee contents so translateX(-50%) loops seamlessly
   function marquees() {

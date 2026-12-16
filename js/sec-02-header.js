@@ -55,11 +55,12 @@ SG.on(SG => {
   function setMobile(on) {
     clearTimeout(tHide);
     burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
-    if (on) { mob.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => mob.classList.add('is-open'))); }
+    // full-screen panel: fill from the header down to the bottom of the screen (no page peeking out underneath)
+    if (on) { mob.style.height = Math.max(0, innerHeight - hdr.getBoundingClientRect().bottom) + 'px'; mob.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => mob.classList.add('is-open'))); }
     else { mob.classList.remove('is-open'); tHide = setTimeout(() => { mob.hidden = true; }, SG.reduce ? 0 : 400); }
   }
   burger.addEventListener('click', () => setMobile(burger.getAttribute('aria-expanded') !== 'true'));
-  mob.addEventListener('keydown', e => { if (e.key === 'Escape') { setMobile(false); burger.focus(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMobile(false); burger.focus(); } });
   SG.$$('a', mob).forEach(a => a.addEventListener('click', () => setMobile(false)));
   const sub = SG.$('.s-hdr__msub', mob), subPanel = SG.$('#mobile-shop', mob);
   sub.addEventListener('click', () => { const on = sub.getAttribute('aria-expanded') !== 'true'; sub.setAttribute('aria-expanded', on); subPanel.hidden = !on; });
