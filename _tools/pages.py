@@ -35,7 +35,7 @@ PAGES = {
     'gift-sets': dict(
         title='Gift sets', nav='gifts',
         desc='School Gloss gift sets: the Gift-Tin with two pencil glosses and play foam, $19.99 this holiday.',
-        sections=['gifts-hero', '05-gift', 'gifts-list', '12-box']),
+        sections=['gifts-hero', 'gifts-list', '12-box']),
     'ingredients': dict(
         title='Ingredients', nav='ingredients',
         desc='What is inside School Gloss and what never is: over 70% organic, coconut and castor oils, plant waxes, no microplastics, parabens or phthalates.',

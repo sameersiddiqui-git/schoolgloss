@@ -1,5 +1,6 @@
 /* A1 · About hero (Figma 609:23244): 1440 × 760, Purple/50. Copy at 100/150 (700w); art = right 800px of the frame. */
-.a-hero{position:relative;overflow:hidden;background:var(--purple-50)}
+.a-hero{position:relative;overflow:hidden;background:#fff}
+.a-hero__title em{font-style:inherit;color:var(--ultra-violet)}
 .a-hero__in{position:relative;max-width:var(--design-w);margin-inline:auto;min-height:760px;display:grid;grid-template-columns:800px minmax(0,1fr);align-items:start}
 .a-hero__copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:150px 0 80px 100px;width:800px}
 .a-hero__title{width:700px;font:italic 900 84px/88px var(--f-display);letter-spacing:-1.5px;color:var(--ink)}

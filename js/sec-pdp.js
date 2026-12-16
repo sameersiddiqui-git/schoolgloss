@@ -10,8 +10,9 @@ SG.on(SG => {
   const add = SG.$('[data-add]', sec), label = add && SG.$('[data-add-label]', add);
   if (!label) return;
   const price = parseFloat(add.dataset.price) || 0;
+  const show = q => { label.textContent = `Add to bag — $${(price * q).toFixed(2)}`; };
   sec.addEventListener('sg:qty', e => {
-    if (add.classList.contains('is-added')) return;
-    label.textContent = `Add to bag — $${(price * e.detail).toFixed(2)}`;
+    // while "Added to bag ✓" shows, site.js restores the old label after 1.6s: apply the new total after that
+    if (add.classList.contains('is-added')) setTimeout(() => show(e.detail), 1700); else show(e.detail);
   });
 });
