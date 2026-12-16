@@ -8,7 +8,7 @@
   --f-display:'Alegreya', Georgia, serif;
   --f-body:'Nunito Sans', system-ui, sans-serif;
   --f-anton:'Anton', Impact, sans-serif;
-  --design-w:1440px; --gutter:80px;
+  --design-w:1440px; --gutter:100px;
   --ease-out:cubic-bezier(.22,1,.36,1); --ease-spring:cubic-bezier(.22,1,.36,1); /* calm: no overshoot anywhere */
 }
 *,*::before,*::after{box-sizing:border-box}

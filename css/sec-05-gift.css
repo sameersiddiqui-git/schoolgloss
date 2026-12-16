@@ -9,7 +9,7 @@
 /* Left · content */
 .s-gift__left{position:relative;overflow:hidden;background:var(--pink-300);display:flex;align-items:center;justify-content:center}
 .s-gift__copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
-.s-gift__eyebrow{font:900 22px/30px var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.s-gift__eyebrow{background:var(--ultra-violet);color:var(--purple-50);display:inline-flex;width:fit-content;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
 .s-gift__title{margin-top:14px;font:italic 900 104px/98px var(--f-display);max-width:560px}
 .s-gift__price{display:block;color:var(--s-gift-violet)}
 .s-gift__body{margin-top:30px;width:284px;font:400 18px/28px var(--f-body)}
@@ -58,7 +58,6 @@
   .s-gift__left{padding:64px 24px 56px}
   .s-gift__right{aspect-ratio:4/3.4}
   .s-gift__title{font-size:64px;line-height:64px}
-  .s-gift__eyebrow{font-size:18px}
   .s-gift__ship{max-width:100%}
   .s-gift__tri--a{left:auto;right:-90px;top:-20px}
   .s-gift__arrow{top:auto;bottom:16px;transform:scale(.8)}

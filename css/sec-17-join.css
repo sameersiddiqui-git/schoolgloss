@@ -15,7 +15,7 @@
 .s-join__title--ink{font-size:44px;line-height:1.04;color:var(--ink);white-space:normal}
 .s-join__lead{font:400 17px/normal var(--f-body)}
 .s-join__note{font:400 14px/normal var(--f-body)}
-.s-join__eyebrow{font:700 14px/normal var(--f-body);letter-spacing:1.68px;text-transform:uppercase;color:var(--purple-500)}
+.s-join__eyebrow{background:var(--ultra-violet);color:var(--purple-50);display:inline-flex;width:fit-content;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
 .s-join__body{font:400 17px/1.55 var(--f-body)}
 
 .s-join__form{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border-radius:999px;padding:6px 6px 6px 24px;

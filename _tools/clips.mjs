@@ -1,6 +1,6 @@
 // Element screenshots for the audit report: node _tools/clips.mjs  (server on 5630) -> _shots/report/<name>.png
 import { spawn } from 'node:child_process'; import { mkdtempSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
-const SHOTS = [
+const SHOTS = process.argv[2] ? JSON.parse(process.argv[2]) : [
   ['table-1280', 'index.html', 1280, '.s-clean__card'],
   ['addbag-1280', 'index.html', 1280, '.s-pen__buy'],
   ['about-hero-1024', 'about.html', 1024, '.a-hero'],
@@ -29,10 +29,10 @@ const ev = async e => (await send('Runtime.evaluate', { expression: e, returnByV
 for (const [name, page, w, sel] of SHOTS) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: w < 500 ? 2 : 1, mobile: w < 500 });
   await send('Page.navigate', { url: `http://127.0.0.1:5630/${page}?static=1` }); await sleep(2200);
-  await ev(`(()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({block:'center'})})()`); await sleep(1200);
+  await ev(`(()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');const st=document.createElement('style');st.textContent='.s-hdr,.s-ann,.s-annc{position:relative!important;top:auto!important}';document.head.appendChild(st);document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({block:'center'})})()`); await sleep(1200);
   const r = await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const b=e.getBoundingClientRect();return {x:Math.max(0,b.x-8),y:Math.max(0,b.y+scrollY-8),w:Math.min(innerWidth,b.width+16),h:Math.min(2400,b.height+16)}})()`);
   if (!r) { console.log('missing', name); continue; }
   const s = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: r.x, y: r.y, width: r.w, height: r.h, scale: 1 } });
-  writeFileSync(`_shots/report/${name}.png`, Buffer.from(s.result.data, 'base64')); console.log('ok', name, Math.round(r.w) + 'x' + Math.round(r.h));
+  writeFileSync(`_shots/${process.argv[3]||'report'}/${name}.png`, Buffer.from(s.result.data, 'base64')); console.log('ok', name, Math.round(r.w) + 'x' + Math.round(r.h));
 }
 ws.close(); chrome.kill();

@@ -11,12 +11,12 @@
 .s-reels__inner{display:flex;flex-direction:column;align-items:center;padding-top:90.38px;padding-bottom:126px}
 .s-reels__head{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:900px;text-align:center}
 .s-reels__pill{border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
-.s-reels__pill--pink{background:var(--pink-100);color:var(--pink-700)}
-.s-reels__pill--white{background:#fff;color:var(--purple-700);margin-top:56.9px}
+.s-reels__pill--pink{background:var(--ultra-violet);color:var(--purple-50)}
+.s-reels__pill--white{background:var(--pink-100);color:var(--pink-700);margin-top:56.9px}
 .s-reels__title{font:italic 900 72px/76px var(--f-display);letter-spacing:-1px;color:var(--ink)}
 
 .s-reels__label{display:flex;align-items:center;gap:16px;margin-top:60px;height:104px}
-.s-reels__label-txt{font:400 96px/104px var(--f-anton);text-transform:uppercase;color:var(--purple-500)}
+.s-reels__label-txt{font:italic 900 96px/104px var(--f-display);letter-spacing:-2px;color:var(--purple-500)}
 .s-reels__label-tile{width:83.2px;height:83.2px;margin:5.4px;border-radius:19.2px;background:var(--purple-500);display:grid;place-items:center;
   transform:rotate(8deg);animation:s-reels-tile 2.6s ease-in-out infinite}
 .s-reels__label-tile img{width:46.4px;height:46.4px;transform:translate(.4px,.4px)}

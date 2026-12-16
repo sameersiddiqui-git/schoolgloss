@@ -2,8 +2,8 @@
 .s-faq{background:#fff;overflow-x:clip}
 .s-faq__inner{display:grid;grid-template-columns:420px minmax(0,780px);column-gap:80px;align-items:start;padding-top:96px;padding-bottom:110px}
 
-.s-faq__eyebrow{font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;color:var(--purple-500)}
-.s-faq__title{margin-top:10px;width:420px;max-width:100%;font:400 60px/72px var(--f-anton);text-transform:uppercase;color:var(--ink)}
+.s-faq__eyebrow{background:var(--ultra-violet);color:var(--purple-50);display:inline-flex;width:fit-content;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
+.s-faq__title{margin-top:14px;width:420px;max-width:100%;font:italic 900 60px/66px var(--f-display);letter-spacing:-1px;color:var(--ink)}
 .s-faq__nb{white-space:nowrap} /* keeps "grown-ups" from breaking at its hyphen */
 
 /* Pink "Still curious?" card */
@@ -21,7 +21,7 @@
 .s-faq__who{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
 .s-faq__name{font:800 17px/normal var(--f-body)}
 .s-faq__role{font:500 14px/normal var(--f-body);color:rgba(255,255,255,.85)}
-.s-faq__card-title{position:absolute;left:32px;top:112px;font:400 40px/normal var(--f-anton);text-transform:uppercase;white-space:nowrap}
+.s-faq__card-title{position:absolute;left:32px;top:112px;font:italic 900 40px/normal var(--f-display);letter-spacing:-.5px;white-space:nowrap}
 .s-faq__card-text{position:absolute;left:32px;top:172px;width:356px;font:500 16px/26px var(--f-body);letter-spacing:-1px}
 .s-faq__btn{position:absolute;left:32px;top:230px;height:auto;padding:16px 28px;line-height:20px;letter-spacing:.2px}
 
@@ -50,7 +50,7 @@
 
 @media (max-width:1240px){
   .s-faq__inner{grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:56px}
-  .s-faq__title{font-size:52px;line-height:62px}
+  .s-faq__title{font-size:52px;line-height:58px}
 }
 @media (max-width:900px){
   .s-faq__inner{grid-template-columns:minmax(0,1fr);padding-top:72px;padding-bottom:80px}
@@ -59,7 +59,7 @@
   .s-faq__list{margin-top:40px;max-width:none}
 }
 @media (max-width:640px){
-  .s-faq__title{font-size:44px;line-height:52px}
+  .s-faq__title{font-size:44px;line-height:50px}
   .s-faq__card{height:auto;padding:28px 24px}
   .s-faq__card-title,.s-faq__card-text,.s-faq__btn{position:static}
   .s-faq__card-title{margin-top:28px;font-size:36px}

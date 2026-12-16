@@ -1,7 +1,7 @@
 /* 08b · Size it (Figma 609:23018): Wave Blue/50, 40px top / 120px bottom, 3 × 400px cards, 40px gap */
 .s-size{position:relative;background:var(--wave-50);padding:40px var(--gutter) 120px;display:flex;flex-direction:column;align-items:center;gap:56px}
 .s-size__tri{position:absolute;right:0;top:-60px;width:172px;height:auto;transform:rotate(-12deg);pointer-events:none}
-.s-size__label{display:flex;align-items:center;gap:16px;font:400 96px/104px var(--f-anton);text-transform:uppercase;color:var(--purple-500)}
+.s-size__label{display:flex;align-items:center;gap:16px;font:italic 900 96px/104px var(--f-display);letter-spacing:-2px;color:var(--purple-500)}
 .s-size__tile{display:grid;place-items:center;width:83.2px;height:83.2px;border-radius:19.2px;background:var(--purple-500);transform:rotate(8deg)}
 .s-size__tile img{width:46.4px;height:46.4px}
 .s-size__cards{display:grid;grid-template-columns:repeat(3,minmax(0,400px));gap:40px;justify-content:center;width:100%}

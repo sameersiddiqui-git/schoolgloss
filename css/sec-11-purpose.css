@@ -47,3 +47,10 @@
   .s-purpose__name{font-size:18px;line-height:24px}
   .s-purpose__body{font-size:15px;line-height:22px}
 }
+/* phones: a compact list (icon left, text right) instead of 2 + 2 + 1 */
+@media (max-width:640px){
+  .s-purpose__values{grid-template-columns:minmax(0,1fr);gap:24px}
+  .s-purpose__item,.s-purpose__item:last-child{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:start;text-align:left;max-width:none;justify-self:stretch;grid-column:auto}
+  .s-purpose__icon{grid-row:span 2;margin:0}
+  .s-purpose__icon,.s-purpose__icon img{width:56px;height:56px}
+}

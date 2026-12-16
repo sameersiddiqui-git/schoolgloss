@@ -33,3 +33,5 @@
   .gift-card--hero .gift-card__body h3{font-size:34px;line-height:38px}
 }
 .gift-card__media--tile .tile-ico img{height:36px;width:36px;max-width:none}
+.gifts-list{--s-hype-add:#d100aa}
+.gift-card .s-hype__add{margin-top:4px}

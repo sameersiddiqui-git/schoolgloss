@@ -1,9 +1,9 @@
 /* 06 · Why it’s clean — side by side (Figma 569:13614, table 586:13054) — 1440×748
    Columns: School Gloss (260) | Ingredients (200, centred) | Typical gloss (240) */
 .s-clean{background:var(--wave-50);color:var(--ink);overflow-x:clip}
-.s-clean__in{max-width:var(--design-w);margin-inline:auto;padding:110px 92px 110px 100px;display:flex;align-items:center;gap:78px}
+.s-clean__in{max-width:var(--design-w);margin-inline:auto;padding:110px 100px;display:flex;align-items:center;gap:78px}
 .s-clean__copy{flex:0 1 470px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.s-clean__pill{background:var(--white);color:var(--purple-700);border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
+.s-clean__pill{background:var(--ultra-violet);color:var(--purple-50);border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
 .s-clean__title{font:italic 800 52px/58px var(--f-display);letter-spacing:-.5px}
 .s-clean__lead{font:400 20px/32px var(--f-body)}
 .s-clean__btn{height:56px;letter-spacing:.2px}
@@ -34,7 +34,7 @@
 /* Ingredients column: bold, centred both ways */
 .s-clean__table tbody th{font-weight:700;text-align:center;vertical-align:middle}
 /* Typical gloss column: 🤔 + text */
-.s-clean__emo{display:inline-block;line-height:1;vertical-align:-1px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transform-origin:50% 80%}
+.s-clean__emo{transform-origin:50% 80%}
 .s-clean__count{font-variant-numeric:tabular-nums}
 
 /* Row hover: row tints, School Gloss cell deepens, check hops, 🤔 tilts its head */

@@ -6,8 +6,8 @@
 /* left */
 .s-pen__left{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;height:552px}
 .s-pen__name{display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-top:40px}
-.s-pen__kicker{font:800 15px/20px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
-.s-pen__kicker--sm{font-size:13px;line-height:18px;letter-spacing:1.3px}
+.s-pen__kicker{background:var(--ultra-violet);color:var(--purple-50);display:inline-flex;width:fit-content;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.s-pen__kicker--sm{}
 .s-pen__title{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:90px;line-height:92px;white-space:nowrap}
 .s-pen__sub{font:400 26px/32px var(--f-anton);letter-spacing:.52px;text-transform:uppercase;white-space:nowrap}
 .s-pen__inside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}

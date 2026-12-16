@@ -22,3 +22,4 @@
 .ct__note{margin-top:16px!important}
 @media (max-width:1000px){.ct__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.ct__form{padding:22px}.ct__h{font-size:32px;line-height:38px}}
+@media (max-width:1000px){.ct__form{order:-1}}
