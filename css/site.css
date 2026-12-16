@@ -24,13 +24,12 @@
 /* same treatment as the About hero (Figma 609:23253): ink headline, key words in ultra-violet */
 .p-hero__title em{font-style:inherit;color:var(--ultra-violet)}
 .p-hero__sub{max-width:640px;font:400 20px/32px var(--f-body);color:var(--ink)}
-.p-hero__art{position:relative;height:340px}
-.p-hero__tri{position:absolute;inset:6% 0 0 6%;background:url(../assets/about/tri-pink.svg) center/contain no-repeat;transform:rotate(10deg)}
-.p-hero__tri--wave{background-image:url(../assets/about/tri-wave.svg)}
-.p-hero__tri--purple{background-image:url(../assets/about/m-purple.svg)}
-.p-hero__prod{position:absolute;left:50%;top:50%;max-height:120%;width:auto;transform:translate(-50%,-50%) rotate(12deg);filter:drop-shadow(0 18px 24px rgba(23,0,56,.18))}
-.p-hero__prod--flat{transform:translate(-50%,-50%);max-height:88%}
-.p-hero__splash{position:absolute;right:-12px;top:-28px;width:132px;height:auto}
+/* hero photo card: same treatment as the landing hero (rounded photo + pink splash, top right) */
+.p-hero__art{position:relative;align-self:center}
+.p-hero__pic{position:relative;margin:0;aspect-ratio:21/23;border-radius:40px;overflow:hidden;background:var(--purple-100,#efe3ff);box-shadow:0 24px 48px -24px rgba(23,0,56,.35)}
+.p-hero__pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.p-hero__splash{position:absolute;right:-34px;top:-44px;width:122px;height:125px;z-index:2;pointer-events:none;transform:rotate(-8deg)}
+.p-hero__splash img{width:100%;height:100%;object-fit:contain}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font:700 14px/20px var(--f-body);color:#5c62a3}
 .crumbs a{display:inline-block;padding-block:6px;margin-block:-6px;color:var(--purple-500)}  /* 32px tap height, no layout shift */
 .crumbs a:hover{text-decoration:underline}
@@ -115,7 +114,7 @@
   /* tablet portrait: smaller art column + headline so the copy doesn't stack one word per line */
   .p-hero__in{grid-template-columns:minmax(0,1fr) 260px;gap:32px}
   .p-hero__in--solo{grid-template-columns:minmax(0,1fr)}
-  .p-hero__art{height:280px}
+  .p-hero__splash{right:-20px;top:-36px;width:96px;height:98px}
   .p-hero__title{font-size:52px;line-height:56px}
   /* 3 cards: one per row, icon beside the text (no 2 + 1 orphan) */
   .grid--3{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -126,8 +125,9 @@
 }
 @media (max-width:760px){
   .p-hero__in,.p-hero__in--solo{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px;gap:24px}
-  .p-hero__art{height:240px;max-width:360px;width:100%;margin-inline:auto}
-  .p-hero__splash{top:-6px;right:-4px;width:112px}  /* stacked: keep the splash off the intro copy above */
+  .p-hero__art{max-width:420px;width:100%;margin-inline:auto}
+  .p-hero__pic{aspect-ratio:1/1;border-radius:28px}
+  .p-hero__splash{top:-30px;right:-8px;width:92px;height:94px}  /* stacked: keep the splash inside the screen */
   .p-hero__title{font-size:46px;line-height:50px}
   .p-hero__sub{font-size:17px;line-height:27px}
   .sec{padding:64px 20px}

@@ -6,10 +6,13 @@
 .s-review__card{left:635px;top:161px;width:748.797px;height:432.389px}
 .s-review__union{position:absolute;inset:0;width:100%;height:100%}
 .s-review__slides{position:absolute;left:170px;top:97px;width:560px;height:184px;display:grid}
-.s-review__slide{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden}
-.s-review__slide.is-active{visibility:visible}
+.s-review__slide{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transition:opacity .45s var(--ease-out),visibility 0s .45s}
+.s-review__slide.is-active{visibility:visible;opacity:1;transition:opacity .45s var(--ease-out) .1s,visibility 0s}
 .s-review__quote{width:492px;font:italic 500 34px/44px var(--f-display);color:var(--ink)}
 .s-review__who{font:700 15px/20px var(--f-body);color:var(--ink)}
+.s-review__quote--long{font-size:30px;line-height:40px}  /* longest review: fits three lines like the others */
+/* keep the first line clear of the Parent-approved sticker on the card corner */
+.s-review__quote::before{content:"";float:right;width:60px;height:44px}
 .s-review__cta{position:absolute;left:170px;top:329px;display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;
   background:#fff;color:var(--ink);font:800 16px/22px var(--f-body);
   transition:transform .35s var(--ease-spring),background-color .25s,color .25s,box-shadow .35s}
@@ -18,7 +21,7 @@
 .s-review__cta:focus-visible{outline-color:#fff}
 
 /* Sticker · Parent approved (-10°) */
-.s-review__sticker{left:1202.9px;top:34.9px;width:150px;height:150px;animation:s-review-sway 3.6s ease-in-out infinite;transform-origin:50% 60%}
+.s-review__sticker{left:1216px;top:139px;z-index:2;width:150px;height:150px;animation:s-review-sway 3.6s ease-in-out infinite;transform-origin:50% 60%}
 .s-review__stamp{position:relative;width:150px;height:150px;transform:rotate(-10deg)}
 .s-review__stamp img{position:absolute;left:-7.17px;top:-28.21px;width:191.1px;height:194.74px;max-width:none;object-fit:contain}
 .s-review__stamp span{position:absolute;left:86.33px;top:63.69px;transform:translateX(-50%);font:400 14.489px/15.696px var(--f-anton);
@@ -33,10 +36,15 @@
 .s-review__pager>*{position:relative;display:block;width:14px;height:6px;border-radius:3px;background:var(--pink-200);overflow:hidden;
   transition:width .45s var(--ease-out),background-color .3s}
 .s-review__pager>.is-active{width:36px;background:var(--pink-500)}
-.s-review__pager button{padding:0}
-.s-review__pager button:hover{background:var(--pink-300)}
-.s-review__pager.is-live>.is-active{background:var(--pink-300)}
-.s-review__pager.is-live>.is-active::after{content:"";position:absolute;inset:0;background:var(--pink-500);transform-origin:0 50%;animation:s-review-fill var(--dur,7s) linear forwards}
+/* real buttons (3 reviews): same 6px bars, drawn by ::before inside a 32px-tall tap area */
+.s-review__pager>button{width:32px;height:32px;margin:-13px -9px;padding:0;background:none;border-radius:0;overflow:visible;cursor:pointer}
+.s-review__pager>button.is-active{width:54px;background:none}
+.s-review__pager>button::before,.s-review__pager>button::after{content:"";position:absolute;left:9px;right:9px;top:13px;height:6px;border-radius:3px;background:var(--pink-200);transition:background-color .3s}
+.s-review__pager>button::after{display:none}
+.s-review__pager>button.is-active::before{background:var(--pink-500)}
+.s-review__pager>button:hover::before{background:var(--pink-300)}
+.s-review__pager.is-live>button.is-active::before{background:var(--pink-300)}
+.s-review__pager.is-live>button.is-active::after{display:block;background:var(--pink-500);transform-origin:0 50%;animation:s-review-fill var(--dur,7s) linear forwards}
 @keyframes s-review-fill{from{transform:scaleX(0)}}
 
 @media (max-width:860px){
@@ -44,14 +52,17 @@
   .s-review .stage__in{position:relative;width:auto;height:auto;transform:none;padding:56px 20px 40px;display:flex;flex-direction:column;align-items:center}
   .s-review .stage__in>*{position:relative;left:auto;top:auto}
   .s-review__photo{width:100%;max-width:560px;height:auto;aspect-ratio:743.593/477.389}
-  .s-review__card{width:100%;max-width:560px;height:auto;margin-top:16px;padding:40px 28px 36px;border-radius:32px;background:var(--pink-500)}
+  .s-review__card{width:100%;max-width:560px;height:auto;margin-top:16px;padding:40px 28px 36px;border-radius:32px;background:var(--pink-200)}
   .s-review__union{display:none}
   .s-review__slides{position:relative;left:auto;top:auto;width:auto;height:auto}
   .s-review__slide{gap:20px}
-  .s-review__quote{width:auto;font-size:26px;line-height:34px}
+  .s-review__quote,.s-review__quote--long{width:auto;font-size:26px;line-height:34px}
   .s-review__cta{position:relative;left:auto;top:auto;margin-top:28px}
-  .s-review .stage__in>.s-review__sticker{position:absolute;z-index:2;left:auto;right:6px;top:22px}
-  .s-review__stamp{transform:rotate(-10deg) scale(.62);transform-origin:100% 0}
+  /* stacked: sticker sits on the quote card's top-right corner (Figma 17 Dec) */
+  .s-review__photo{order:1}.s-review .stage__in>.s-review__sticker{order:2;position:relative;z-index:2;align-self:flex-end;width:100%;max-width:560px;height:0;margin-inline:auto}
+  .s-review__card{order:3}.s-review__pager{order:4}
+  .s-review__quote::before{width:44px;height:30px}
+  .s-review__stamp{position:absolute;right:12px;top:-40px;transform:rotate(-10deg) scale(.62);transform-origin:100% 0}
   .s-review.is-in .s-review__stamp{animation:none}
   .s-review__pager{margin-top:24px}
 }
