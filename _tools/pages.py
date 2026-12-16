@@ -7,7 +7,7 @@ PAGES = {
         desc='Over 70% organic lip gloss pencils, made by a mom in Atlanta. The Pencil, Watermelon Shimmer, Tiny Tins, gift sets and the Pencil Charm.',
         nav='home',
         sections=['03-hero', '04-pencil', '05-gift', '06-energy', '07-hype', '08-category', '09-review', '10-bands',
-                  '11-purpose', '12-box', '13-clean', '14-about', '15-reels', '15b-sizeit', '16-faq']),
+                  '11-purpose', '13-clean', '14-about', '15-reels', '15b-sizeit', '16-faq']),
     'about': dict(
         title='Our story', nav='about',
         desc='School Gloss was started by an Atlanta mom of two dancers. Her girls wanted gloss like the big kids, so she made one: over 70% organic and shaped like a pencil.',

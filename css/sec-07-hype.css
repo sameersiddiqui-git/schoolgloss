@@ -96,3 +96,12 @@
 @media (max-width:480px){
   .s-hype__track{--per:1.35}
 }
+
+/* Hover: the soft pink rectangle spans the whole card (photo, name, price and button), not just the photo.
+   Cards carry 12px of inner padding; the rail/grid pulls out by the same amount so text still lines up with the heading. */
+.s-hype__card{padding:12px 12px 14px;border-radius:28px;background:transparent;transition:background-color .3s var(--ease-out)}
+.s-hype__card:hover,.s-hype__card:focus-within{background:var(--pink-50)}
+.s-hype__card:hover .s-hype__media,.s-hype__card:focus-within .s-hype__media{background:transparent}
+.s-hype__card:hover .s-hype__add,.s-hype__card:focus-within .s-hype__add{background:#fff}
+.s-hype__card:hover .s-hype__add:hover{background:var(--pink-500)}
+.s-hype__rail,.s-hype__track--grid{margin-inline:-12px}
