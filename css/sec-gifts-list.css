@@ -19,9 +19,17 @@
 .gift-card .btn{height:48px;margin-top:4px}
 .gift-card--hero .gift-card__body h3{font-size:40px;line-height:44px}
 .gift-card .note{margin-top:4px}
-@media (max-width:1100px){.gifts-list__grid{grid-template-columns:1fr 1fr}.gift-card--hero{grid-row:auto;grid-column:1 / -1}}
-@media (max-width:640px){.gifts-list__grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1100px){.gift-card--bulk{grid-column:1 / -1;flex-direction:row;align-items:center;gap:24px}
-  .gift-card--bulk .gift-card__media{flex:0 0 200px;height:180px}.gift-card--bulk .gift-card__body{padding:0}}
-@media (max-width:640px){.gift-card--bulk{flex-direction:column;align-items:stretch}.gift-card--bulk .gift-card__media{flex:none}}
+/* tablets: Gift-Tin feature spans the row as photo + copy side by side (a full-width square photo was ~700px tall),
+   then the 4 small cards sit 2 x 2 (bulk stays a normal card, so Pencil Charm isn't left alone) */
+@media (max-width:1100px){
+  .gifts-list__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gift-card--hero{grid-row:auto;grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:20px}
+  .gift-card--hero .gift-card__body{padding:8px 12px 8px 0}
+}
+@media (max-width:640px){
+  .gifts-list__grid{grid-template-columns:minmax(0,1fr)}
+  .gift-card--hero{display:flex;padding:20px 20px 28px}
+  .gift-card--hero .gift-card__body{padding:22px 8px 0}
+  .gift-card--hero .gift-card__body h3{font-size:34px;line-height:38px}
+}
 .gift-card__media--tile .tile-ico img{height:36px;width:36px;max-width:none}

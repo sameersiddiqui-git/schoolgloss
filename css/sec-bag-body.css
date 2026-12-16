@@ -43,6 +43,7 @@
   .bag__grid{grid-template-columns:minmax(0,1fr)}
   .bag__side{position:static;grid-template-columns:1fr 1fr}
 }
+@media (max-width:900px){.bag__side{grid-template-columns:minmax(0,1fr)}}  /* 2-up summary got too narrow: checkout button broke onto two lines */
 @media (max-width:640px){
   .bag__in{padding:32px 20px 72px}
   .bag__title{font-size:48px;line-height:52px;margin-bottom:24px}

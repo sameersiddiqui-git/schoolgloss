@@ -32,7 +32,7 @@
 .p-hero__prod--flat{transform:translate(-50%,-50%);max-height:88%}
 .p-hero__splash{position:absolute;right:-12px;top:-28px;width:132px;height:auto}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font:700 14px/20px var(--f-body);color:#5c62a3}
-.crumbs a{color:var(--purple-500)}
+.crumbs a{display:inline-block;padding-block:6px;margin-block:-6px;color:var(--purple-500)}  /* 32px tap height, no layout shift */
 .crumbs a:hover{text-decoration:underline}
 .crumbs span[aria-hidden]{opacity:.5}
 
@@ -66,6 +66,13 @@
 .s-hype__track--grid .s-hype__card{flex:none}
 .s-hype__card a.s-hype__media{display:block}
 .s-hype__name a:hover{color:var(--purple-500)}
+.s-hype__track--grid .s-hype__name a{display:inline-block;padding-block:5px;margin-block:-5px}  /* 32px tap height on phones */
+/* product art never wider than its card (fixed 170px float clipped the Tiny Tins in narrow 2-up phone cards) */
+.s-hype__track--grid .s-hype__card:not(.shop-card--photo) .s-hype__float{width:min(170px,100%);margin-left:calc(min(170px,100%) / -2)}
+/* photo cards (Gift-Tin): rounded photo filling the media box — shared by the shop grid and "You might also like" */
+.shop-card--photo .s-hype__float{inset:16px;left:16px;top:16px;width:auto;height:auto;margin:0}
+.shop-card--photo .s-hype__product{object-fit:cover;border-radius:16px}
+.shop-card--photo .s-hype__tri{display:none}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
 .filters button{height:40px;padding:0 18px;border-radius:999px;background:var(--purple-50);color:var(--purple-700);font:800 14px/1 var(--f-body);transition:background-color .2s,color .2s}
 .filters button:hover{background:var(--purple-100)}
@@ -98,15 +105,29 @@
 
 @media (max-width:1100px){
   .p-hero__in{padding:72px 40px 80px;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+  .p-hero__in--solo{grid-template-columns:minmax(0,860px)}  /* text-only heroes (legal, shipping) keep the full row */
   .p-hero__title{font-size:60px;line-height:64px}
   .sec{padding:80px 40px}
   .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  /* tablet portrait: smaller art column + headline so the copy doesn't stack one word per line */
+  .p-hero__in{grid-template-columns:minmax(0,1fr) 260px;gap:32px}
+  .p-hero__in--solo{grid-template-columns:minmax(0,1fr)}
+  .p-hero__art{height:280px}
+  .p-hero__title{font-size:52px;line-height:56px}
+  /* 3 cards: one per row, icon beside the text (no 2 + 1 orphan) */
+  .grid--3{grid-template-columns:minmax(0,1fr);gap:16px}
+  .grid--3>.card{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:22px;align-items:start}
+  .grid--3>.card>.tile-ico{grid-row:1 / span 2}
+  .grid--3>.card>*+*{margin-top:0}
+  .grid--3>.card>p{margin-top:8px}
 }
 @media (max-width:760px){
-  .p-hero__in{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px;gap:24px}
+  .p-hero__in,.p-hero__in--solo{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px;gap:24px}
   .p-hero__art{height:240px;max-width:360px;width:100%;margin-inline:auto}
+  .p-hero__splash{top:-6px;right:-4px;width:112px}  /* stacked: keep the splash off the intro copy above */
   .p-hero__title{font-size:46px;line-height:50px}
   .p-hero__sub{font-size:17px;line-height:27px}
   .sec{padding:64px 20px}
@@ -114,4 +135,8 @@
   .grid--2,.grid--3,.grid--4{grid-template-columns:minmax(0,1fr)}
   .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
   .prose h2{font-size:32px;line-height:38px}
+}
+@media (max-width:560px){
+  .grid--3>.card{display:block}
+  .grid--3>.card>*+*{margin-top:10px}
 }

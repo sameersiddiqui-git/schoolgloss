@@ -23,7 +23,7 @@
 .s-join__form:focus-within{box-shadow:0 0 0 4px rgba(255,0,207,.45)}
 .s-join__form.is-error{animation:s-join-shake .45s ease}
 @keyframes s-join-shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.s-join__input{flex:1 1 0;min-width:0;border:0;outline:0;background:transparent;font:400 16px/normal var(--f-body);color:var(--ink);padding:0}
+.s-join__input{flex:1 1 0;min-width:0;align-self:stretch;min-height:44px;border:0;outline:0;background:transparent;font:400 16px/normal var(--f-body);color:var(--ink);padding:0}
 .s-join__input::placeholder{color:var(--ink);opacity:1}
 .s-join__form:focus-within .s-join__input::placeholder{opacity:.45}
 .s-join__btn{flex:none;height:auto;padding:16px 28px;line-height:20px;letter-spacing:.2px}

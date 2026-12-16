@@ -1,11 +1,11 @@
 /* 08b · Size it (Figma 609:23018): Wave Blue/50, 40px top / 120px bottom, 3 × 400px cards, 40px gap */
 .s-size{position:relative;background:var(--wave-50);padding:40px var(--gutter) 120px;display:flex;flex-direction:column;align-items:center;gap:56px}
-.s-size__tri{position:absolute;right:max(0px,calc(50% - 720px));top:-60px;width:172px;height:auto;transform:rotate(-12deg);pointer-events:none}
+.s-size__tri{position:absolute;right:0;top:-60px;width:172px;height:auto;transform:rotate(-12deg);pointer-events:none}
 .s-size__label{display:flex;align-items:center;gap:16px;font:400 96px/104px var(--f-anton);text-transform:uppercase;color:var(--purple-500)}
 .s-size__tile{display:grid;place-items:center;width:83.2px;height:83.2px;border-radius:19.2px;background:var(--purple-500);transform:rotate(8deg)}
 .s-size__tile img{width:46.4px;height:46.4px}
 .s-size__cards{display:grid;grid-template-columns:repeat(3,minmax(0,400px));gap:40px;justify-content:center;width:100%}
-.s-size__card{background:#fff;border-radius:28px;padding:20px 20px 28px;box-shadow:0 18px 40px -10px rgba(105,0,255,.08);transition:transform .3s var(--ease-out),box-shadow .3s}
+.s-size__card{container-type:inline-size;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-shadow:0 18px 40px -10px rgba(105,0,255,.08);transition:transform .3s var(--ease-out),box-shadow .3s}
 .s-size__card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(105,0,255,.16)}
 .s-size__media{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden}
 .s-size__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -19,21 +19,32 @@
 .s-size__ph,.s-size__note{display:inline-block;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;color:var(--purple-700);white-space:nowrap}
 .s-size__ph{position:absolute;left:7.5%;bottom:7%;background:#fff}
 .s-size__note{background:var(--purple-50)}
+/* placeholder chips shrink with the card (400px card = Figma 13px/1.5) so they never poke out of a narrower card */
+.s-size__ph,.s-size__note{max-width:100%;font-size:clamp(10px,3.25cqi,13px);letter-spacing:clamp(.5px,.375cqi,1.5px)}
+.s-size__ph{max-width:85%}
 .s-size__txt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 8px 0}
 .s-size__txt h3{font:italic 800 30px/34px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
 .s-size__txt p{font:400 16px/26px var(--f-body);color:var(--ink)}
 
+@media (max-width:1240px){
+  .s-size__cards{gap:24px}
+  .s-size__txt h3{font-size:26px;line-height:30px}
+}
 @media (max-width:1100px){
-  .s-size__cards{grid-template-columns:repeat(2,minmax(0,400px))}
   .s-size__label{font-size:72px;line-height:80px}
+}
+/* tablet: two up, the third card centred under them (no lonely card hugging the left) */
+@media (max-width:960px){
+  .s-size__cards{grid-template-columns:repeat(2,minmax(0,400px))}
+  .s-size__card:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 12px);max-width:400px}
 }
 @media (max-width:700px){
   .s-size{padding:32px var(--gutter) 80px;gap:36px}
   .s-size__cards{grid-template-columns:minmax(0,400px)}
+  .s-size__card:last-child:nth-child(odd){width:auto;justify-self:stretch}
   .s-size__label{font-size:56px;line-height:64px}
   .s-size__tile{width:60px;height:60px;border-radius:14px}
   .s-size__tile img{width:34px;height:34px}
   .s-size__tri{width:110px;top:-40px}
   .s-size__txt h3{font-size:26px;line-height:30px}
-  .s-size__note,.s-size__ph{font-size:11px;letter-spacing:1px}
 }

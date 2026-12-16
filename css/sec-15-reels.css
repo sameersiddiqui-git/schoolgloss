@@ -1,6 +1,7 @@
 /* 08 · See it, size it (reels) — Figma 569:13341 (1440 × 1229) */
 .s-reels{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f4f5ff 100%);isolation:isolate}
-.s-reels__deco{position:absolute;inset:0;max-width:var(--design-w);margin-inline:auto;pointer-events:none;z-index:-1}
+/* the big triangles bleed off the viewport edges at every width (anchoring them to the 1440 column left them floating mid-screen on wide displays) */
+.s-reels__deco{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .s-reels__tri{position:absolute}
 .s-reels__tri img{width:100%;height:100%}
 .s-reels__tri--pink{left:-289.59px;top:790.58px;width:559.59px;height:493.76px}
@@ -94,7 +95,7 @@
 }
 @media (max-width:640px){
   .s-reels__title{font-size:38px;line-height:42px}
-  .s-reels__pill{white-space:normal;text-align:center}
+  .s-reels__pill{white-space:normal;text-align:center;font-size:11.5px;letter-spacing:.9px}
   .s-reels__label-txt{font-size:56px;line-height:64px}
   .s-reels__label-tile{width:60px;height:60px;border-radius:14px}
   .s-reels__label-tile img{width:34px;height:34px}

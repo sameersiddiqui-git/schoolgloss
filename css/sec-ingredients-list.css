@@ -19,3 +19,12 @@
   .ing-card .tile-ico{width:48px;height:48px;border-radius:12px}
   .ing-card .tile-ico img{width:28px;height:28px}
 }
+/* small phones: two-up cards were ~130px of text wide (headings and copy squeezed); one per row, icon beside the text */
+@media (max-width:520px){
+  .ing-grid{grid-template-columns:minmax(0,1fr)}
+  .ing-card:not(.ing-card--cta){display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 20px}
+  .ing-card:not(.ing-card--cta) .tile-ico{grid-row:1 / span 2}
+  .ing-card:not(.ing-card--cta) h3{margin-top:2px}
+  .ing-card:not(.ing-card--cta) p{margin-top:4px}
+  .ing-card--cta{padding:22px 20px}
+}

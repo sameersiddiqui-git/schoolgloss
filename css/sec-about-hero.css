@@ -5,7 +5,7 @@
 .a-hero__copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:150px 0 80px 100px;width:800px}
 .a-hero__title{width:700px;font:italic 900 84px/88px var(--f-display);letter-spacing:-1.5px;color:var(--ink)}
 .a-hero__sub{width:700px;font:400 20px/32px var(--f-body);color:var(--ink)}
-.a-hero__scroll{font:400 22px/normal var(--f-anton);letter-spacing:1.32px;text-transform:uppercase;color:var(--ink);opacity:.8;transition:opacity .2s,color .2s}
+.a-hero__scroll{display:inline-block;padding-block:4px;margin-block:-4px;font:400 22px/normal var(--f-anton);letter-spacing:1.32px;text-transform:uppercase;color:var(--ink);opacity:.8;transition:opacity .2s,color .2s}
 .a-hero__scroll:hover{opacity:1;color:var(--purple-500)}
 /* art: 800-wide box anchored to the frame's right edge, every size in --u */
 .a-hero__art{position:absolute;right:0;top:0;width:800px;height:760px;container-type:inline-size}
@@ -31,7 +31,7 @@
 @media (max-width:900px){
   .a-hero__in{grid-template-columns:minmax(0,1fr);min-height:0}
   .a-hero__copy{padding:56px var(--gutter) 0;max-width:none}
-  .a-hero__art{position:relative;width:100%;max-width:560px;height:auto;aspect-ratio:800/700;margin:0 0 0 auto}
+  .a-hero__art{position:relative;width:100%;max-width:560px;height:auto;aspect-ratio:800/700;margin:0 auto}
   .a-hero__sub{font-size:17px;line-height:28px}
   .a-hero__scroll{font-size:18px}
 }

@@ -2,7 +2,7 @@
    Columns: School Gloss (260) | Ingredients (200, centred) | Typical gloss (240) */
 .s-clean{background:var(--wave-50);color:var(--ink);overflow-x:clip}
 .s-clean__in{max-width:var(--design-w);margin-inline:auto;padding:110px 92px 110px 100px;display:flex;align-items:center;gap:78px}
-.s-clean__copy{flex:none;width:470px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.s-clean__copy{flex:0 1 470px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .s-clean__pill{background:var(--white);color:var(--purple-700);border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
 .s-clean__title{font:italic 800 52px/58px var(--f-display);letter-spacing:-.5px}
 .s-clean__lead{font:400 20px/32px var(--f-body)}
@@ -12,7 +12,7 @@
 .s-clean__note{background:var(--white);color:var(--purple-700);border-radius:12px;padding:8px 12px;font:600 14px/20px var(--f-body)}
 
 /* ---------- Table card ---------- */
-.s-clean__card{flex:none;width:700px;background:var(--white);border-radius:32px;overflow:hidden}
+.s-clean__card{flex:0 1 700px;min-width:0;background:var(--white);border-radius:32px;overflow:hidden}
 .s-clean__table{width:100%;border-collapse:collapse;table-layout:fixed}
 .s-clean__c-us{width:260px}.s-clean__c-ing{width:200px}.s-clean__c-them{width:240px}
 .s-clean__table th,.s-clean__table td{padding:20px 24px;text-align:left;vertical-align:top;font:400 16px/26px var(--f-body)}
@@ -69,10 +69,14 @@
 @keyframes s-clean-hmm{0%,100%{transform:none}30%{transform:rotate(-16deg)}55%{transform:rotate(-10deg)}75%{transform:rotate(-16deg)}}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1100px){
-  .s-clean__in{flex-direction:column;align-items:stretch;padding:88px 40px;gap:48px}
-  .s-clean__copy{width:100%;max-width:700px;align-self:center}
-  .s-clean__card{width:100%;max-width:700px;align-self:center}
+/* 1180-1440: copy and table share the row (both shrink, table columns scale with it) instead of the table running off-screen */
+@media (max-width:1439px){
+  .s-clean__in{gap:clamp(40px,5.4vw,78px);padding-inline:var(--gutter)}
+}
+@media (max-width:1180px){
+  .s-clean__in{flex-direction:column;align-items:stretch;padding:88px var(--gutter);gap:48px}
+  .s-clean__copy{flex:none;width:100%;max-width:700px;align-self:center}
+  .s-clean__card{flex:none;width:100%;max-width:700px;align-self:center}
 }
 @media (max-width:640px){
   .s-clean__in{padding:72px 20px;gap:40px}

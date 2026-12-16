@@ -76,13 +76,12 @@
 /* PDP · you might also like (hype cards in a grid; current product hidden) */
 .pdp-more{--s-hype-muted:#5c62a3;--s-hype-add:#d100aa;background:#fff}
 .pdp-more [hidden]{display:none!important}
-.shop-card--photo .s-hype__float{inset:16px;left:16px;top:16px;width:auto;height:auto;margin:0}
-.shop-card--photo .s-hype__product{object-fit:cover;border-radius:16px}
-.shop-card--photo .s-hype__tri{display:none}
 .pdp-more .s-hype__track--grid .s-hype__card{min-width:0}
 .shop-card__was{margin-left:6px;font:600 15px/1 var(--f-body);color:#5c62a3}
 
 /* .s-hype__track (css/sec-07-hype.css, loaded after site.css) would win over .s-hype__track--grid: raise specificity here */
 .pdp-more .s-hype__track.s-hype__track--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px;transform:none}
-@media (max-width:1100px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 4 products are shown (current one hidden): 4-up on landscape tablets, 2 x 2 on portrait — never a 3 + 1 orphan row */
+@media (max-width:1100px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 14px}}
+@media (max-width:900px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}}
 @media (max-width:760px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}}

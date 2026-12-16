@@ -30,7 +30,7 @@
 @keyframes s-cat-deal{from{opacity:0;transform:translateY(-120px) rotate(calc(var(--r) * -6)) scale(.85)}}
 
 /* Pixel sticker (SG V2/Pixel Icon Tile, 10°) */
-.s-cat__sticker{position:absolute;left:1284.5px;top:74.6px;width:58px;height:58px;animation:sg-float 3.2s ease-in-out -1s infinite}
+.s-cat__sticker{position:absolute;right:97.5px;top:74.6px;width:58px;height:58px;animation:sg-float 3.2s ease-in-out -1s infinite}
 .s-cat__tile{display:grid;place-items:center;width:58px;height:58px;border-radius:13.385px;background:var(--wave-50);transform:rotate(10deg)}
 .s-cat__tile img{width:32.346px;height:32.346px;animation:sg-pulse 1.6s ease-in-out infinite}
 

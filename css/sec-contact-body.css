@@ -9,7 +9,7 @@
 .ct__ways .card{display:flex;align-items:center;gap:18px;padding:20px 24px}
 .ct__ways .card>*+*{margin-top:0}
 .ct__ways h3{font-size:22px;line-height:26px}
-.ct__ways a{color:var(--purple-500);font-weight:800;word-break:break-all}
+.ct__ways a{color:var(--purple-500);font-weight:800;overflow-wrap:anywhere}  /* breaks at the <wbr> before @ first */
 .ct__ways a:hover{text-decoration:underline}
 .ct__bulk{scroll-margin-top:110px}
 .ct__bulk .tile-ico img{width:28px;height:28px}

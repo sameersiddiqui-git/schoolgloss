@@ -1,6 +1,6 @@
 /* 07b · About us (energetic) — Figma 537:20038 (1440 × 760) */
 .s-about{background:#fff;overflow:hidden;position:relative}
-.s-about__inner{display:grid;grid-template-columns:620px 560px;column-gap:80px;align-items:start;min-height:760px}
+.s-about__inner{display:grid;grid-template-columns:minmax(0,620px) minmax(0,560px);column-gap:80px;align-items:start;min-height:760px}
 
 /* Left collage: 620-wide art box, every size in --u so it scales as one piece */
 .s-about__art{container-type:inline-size;width:100%;max-width:620px}
@@ -28,7 +28,7 @@
 @keyframes s-about-wobble{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-4deg) scale(1.05)}}
 
 /* Copy column */
-.s-about__copy{margin-top:77px;width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.s-about__copy{margin-top:77px;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .s-about__tag{background:var(--pink-500);color:#fff;border-radius:999px;padding:7px 14px;font:800 12px/16px var(--f-body);letter-spacing:1.2px;text-transform:uppercase}
 .s-about__title{font:italic 900 60px/64px var(--f-display);color:var(--ink)}
 .s-about__p{font:400 18px/30px var(--f-body);color:var(--ink)}
@@ -46,6 +46,9 @@
 .s-about__btn.btn--outline:hover{background:var(--purple-500);color:#fff;border-color:var(--purple-500)}
 
 /* Narrower screens: collage on top, copy below */
+@media (max-width:1439px){
+  .s-about__inner{column-gap:clamp(48px,5.5vw,80px)}
+}
 @media (max-width:1240px){
   .s-about__inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
   .s-about__copy{width:auto}

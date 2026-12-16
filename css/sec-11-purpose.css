@@ -23,9 +23,18 @@
 }
 @keyframes s-purpose-jump{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-12deg)}70%{transform:translateY(-6px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
 
+/* five values always sit on one row on desktop (they wrapped 4 + 1 between 1100 and 1440) */
+@media (min-width:1101px) and (max-width:1439px){
+  .s-purpose__in{padding-inline:var(--gutter)}
+  .s-purpose__values{display:grid;grid-template-columns:repeat(5,minmax(0,228px));justify-content:center}
+  .s-purpose__item{width:auto}
+}
 @media (max-width:1100px){
   .s-purpose__in{padding:88px 40px;gap:48px}
-  .s-purpose__values{row-gap:40px}
+  .s-purpose__values{row-gap:40px;column-gap:28px}
+}
+@media (max-width:900px){
+  .s-purpose__item{width:200px}
 }
 @media (max-width:640px){
   .s-purpose__in{padding:72px 20px;gap:40px}

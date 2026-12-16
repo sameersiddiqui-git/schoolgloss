@@ -19,7 +19,8 @@
 /* Track starts where Figma puts the first word (band is 1800 wide in Figma, centred) */
 .s-bands__track{
   display:flex;flex:none;align-items:center;gap:calc(34 * var(--u));
-  margin-left:calc(50% + (var(--pl) - 900) * var(--u));
+  /* wider than 1440 the band keeps its 1440 scale, so pull the start back by the extra half-width: words still begin off the left edge */
+  margin-left:calc(50% + (var(--pl) - 900) * var(--u) - max(0px, 50vw - 720px));
   will-change:transform;
 }
 .s-bands__word{

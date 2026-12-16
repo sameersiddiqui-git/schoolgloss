@@ -12,6 +12,11 @@
 .s-pen__sub{font:400 26px/32px var(--f-anton);letter-spacing:.52px;text-transform:uppercase;white-space:nowrap}
 .s-pen__inside{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .s-pen__ingr{max-width:250px;font:400 24px/31px var(--f-anton);letter-spacing:.24px;text-transform:uppercase}
+/* 1100-1440: the left column narrows, so the one-line name + subline shrink with it instead of spilling into the gutter */
+@media (max-width:1439px){
+  .s-pen__title{font-size:clamp(56px,calc(12.2vw - 80px),90px);line-height:1.02}
+  .s-pen__sub{font-size:clamp(20px,calc(4vw - 26px),26px)}
+}
 
 /* center: ring + product frame + pager */
 .s-pen__center{display:flex;flex-direction:column;align-items:center}
@@ -96,31 +101,43 @@
 .s-pen__pname,.s-pen__count{transition:opacity .38s var(--ease-out),transform .5s var(--ease-out)}
 
 /* responsive */
+/* below 1440 the right column reaches the edge, so the bag tab moves to the bottom-right corner (still pinned right) */
+@media (max-width:1439px){.s-pen__tab{scale:.6;top:auto;bottom:20px;transform-origin:100% 100%}}
 @media (max-width:1240px){
   .s-pen__in{grid-template-columns:minmax(0,1fr) 392px minmax(0,1fr);column-gap:36px}
-  .s-pen__title{font-size:72px;line-height:76px}
   .s-pen__right{margin-left:0}
+  .s-pen__specs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .s-pen__spec dd{font-size:22px}
   .s-pen__tab{scale:.6;top:auto;bottom:20px;transform-origin:100% 100%}
 }
-@media (max-width:1100px){
-  .s-pen__in{grid-template-columns:1fr 1fr;row-gap:40px;padding-top:72px;padding-bottom:96px}
+/* two columns (frame | details) under a full-width name row; both columns share the width, the frame scales to fit */
+@media (max-width:1180px){
+  .s-pen__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:40px;padding-top:72px;padding-bottom:96px}
   .s-pen__left{grid-column:1 / -1;order:1;height:auto;flex-direction:row;align-items:flex-end;text-align:left;gap:32px;flex-wrap:wrap}
   .s-pen__name,.s-pen__inside{align-items:flex-start;margin-top:0}
-  .s-pen__center{order:2}
+  .s-pen__title{font-size:72px;line-height:76px}
+  .s-pen__sub{font-size:26px}
+  .s-pen__center{order:2;min-width:0}
   .s-pen__right{order:3;margin-top:0;width:auto}
+  .s-pen__stage{width:min(392px,100%);height:auto;aspect-ratio:392/552}
+  .s-pen__card{left:4.08%;top:2.9%;width:91.84%;height:94.2%}
+  .s-pen__img--pencil{height:86%;width:auto}
+  .s-pen__img--tins{width:80%}.s-pen__img--charm{width:72%}
+}
+@media (max-width:900px){
+  .s-pen__in{column-gap:28px}
+  .s-pen__pager{gap:24px}
+  .s-pen__specs{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .s-pen__spec:nth-child(even){padding-left:16px}
+  .s-pen__spec dd{white-space:normal;font-size:22px}
+  .s-pen__body{font-size:16px;line-height:28px}
 }
 @media (max-width:760px){
   .s-pen__in{grid-template-columns:minmax(0,1fr);padding-top:56px;padding-bottom:72px}
   .s-pen__left{flex-direction:column;align-items:flex-start;gap:24px}
   .s-pen__title{font-size:clamp(52px,14vw,72px);line-height:1}
   .s-pen__sub{font-size:22px;white-space:normal}
-  .s-pen__stage{width:min(392px,100%);height:auto;aspect-ratio:392/552}
-  .s-pen__card{left:4.08%;top:2.9%;width:91.84%;height:94.2%}
-  .s-pen__img--pencil{height:86%;width:auto}
-  .s-pen__img--tins{width:80%}.s-pen__img--charm{width:72%}
-  .s-pen__pager{gap:24px}
-  .s-pen__specs{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-  .s-pen__spec dd{white-space:normal;font-size:22px}
+  .s-pen__body{font-size:17px;line-height:30px}
 }
 
 /* bag tab stays pinned to the right edge at every width (Figma), just smaller on small screens */
