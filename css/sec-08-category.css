@@ -1,0 +1,62 @@
+/* 03 Shop by category (Figma 537:18427) */
+.s-cat{--s-cat-muted:#5c62a3;background:#fff;overflow:hidden}
+.s-cat__in{position:relative;max-width:1440px;margin-inline:auto;padding:80px 100px 0}
+.s-cat__head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.s-cat__head h2{font:italic 800 52px/58px var(--f-display);color:var(--ink)}
+.s-cat__head p{font:400 18px/28px var(--f-body);color:var(--s-cat-muted)}
+.s-cat__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+.s-cat__item{--r:-2.5deg;height:386.381px;display:flex;align-items:center;perspective:900px}
+.s-cat__item--r{--r:2.5deg}
+.s-cat__card{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;transform:rotate(var(--r));
+  transition:transform .6s var(--ease-spring)}
+.s-cat__photo{position:relative;display:block;width:100%;height:330px;border:8px solid var(--c);border-radius:28px;overflow:hidden;
+  transform:rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .5s var(--ease-out),box-shadow .5s;isolation:isolate}
+.s-cat__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
+.s-cat__label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.s-cat__label strong{font:800 26px/30px var(--f-display);color:var(--ink);
+  background:linear-gradient(var(--c),var(--c)) 0 88%/0 8px no-repeat;transition:background-size .45s var(--ease-out)}
+.s-cat__label span{font:600 14px/19px var(--f-body);color:var(--s-cat-muted)}
+
+.s-cat__card:hover,.s-cat__card:focus-visible{transform:rotate(0deg) translateY(-10px)}
+.s-cat__card:hover .s-cat__photo{box-shadow:0 22px 40px -22px rgba(23,0,56,.45)}
+.s-cat__card:hover .s-cat__photo img{transform:scale(1.07)}
+.s-cat__card:hover .s-cat__label strong,.s-cat__card:focus-visible .s-cat__label strong{background-size:100% 8px}
+.s-cat__card:active{transform:rotate(0deg) translateY(-4px) scale(.98)}
+.s-cat__card:focus-visible{outline:none}
+.s-cat__card:focus-visible .s-cat__photo{outline:3px solid var(--pink-500);outline-offset:4px}
+
+/* Signature: the four cards get "dealt" onto the table and settle at their ±2.5° tilt */
+.s-cat__item.is-in .s-cat__card{animation:s-cat-deal 1.1s var(--ease-spring) backwards;animation-delay:var(--d,0s)}
+@keyframes s-cat-deal{from{opacity:0;transform:translateY(-120px) rotate(calc(var(--r) * -6)) scale(.85)}}
+
+/* Pixel sticker (SG V2/Pixel Icon Tile, 10°) */
+.s-cat__sticker{position:absolute;left:1284.5px;top:74.6px;width:58px;height:58px;animation:sg-float 3.2s ease-in-out -1s infinite}
+.s-cat__tile{display:grid;place-items:center;width:58px;height:58px;border-radius:13.385px;background:var(--wave-50);transform:rotate(10deg)}
+.s-cat__tile img{width:32.346px;height:32.346px;animation:sg-pulse 1.6s ease-in-out infinite}
+
+@media (max-width:1100px){
+  .s-cat__in{padding:72px 40px 0}
+  .s-cat__grid{gap:20px}
+  .s-cat__item{height:auto;padding:18px 0}
+  .s-cat__photo{height:auto;aspect-ratio:282/330}
+  .s-cat__label strong{font-size:22px;line-height:26px}
+  .s-cat__label span{font-size:13px}
+  .s-cat__sticker{left:auto;right:40px;top:28px}
+}
+@media (max-width:860px){
+  .s-cat__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+}
+@media (max-width:640px){
+  .s-cat__in{padding:56px 20px 0}
+  .s-cat__head h2{font-size:38px;line-height:44px}
+  .s-cat__head p{font-size:16px}
+  .s-cat__grid{gap:8px 14px;margin-top:20px}
+  .s-cat__item{height:auto;padding:10px 0}
+  .s-cat__photo{border-width:6px;border-radius:22px}
+  .s-cat__dot{display:none}
+  .s-cat__label{flex-direction:column;gap:0}
+  .s-cat__label strong{font-size:22px;line-height:26px}
+  .s-cat__label span{font-size:12px}
+  .s-cat__sticker{right:16px;top:12px}
+  .s-cat__tile{transform:rotate(10deg) scale(.75)}
+}

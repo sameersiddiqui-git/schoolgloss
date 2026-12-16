@@ -1,0 +1,38 @@
+<!-- Bag · front-end bag (SG.bag in js/site.js, stored in this browser) -->
+<section class="bag" aria-labelledby="bag-title">
+  <div class="bag__in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Bag</span></nav>
+    <h1 class="bag__title" id="bag-title">Your bag</h1>
+    <div class="bag__grid">
+      <div class="bag__main">
+        <ul class="bag__lines" data-bag-lines aria-live="polite"></ul>
+        <div class="bag__empty" data-bag-empty hidden>
+          <span class="tile-ico"><img src="assets/02-header/tile-bag.svg" width="36" height="36" alt=""></span>
+          <h2>Your bag is empty.</h2>
+          <p>Nothing in here yet, like a backpack on the first day of school.</p>
+          <div class="bag__empty-btns">
+            <a class="btn btn--purple" href="the-pencil.html">Shop the Pencil — $9.99</a>
+            <a class="btn btn--outline" href="shop.html">Shop all</a>
+          </div>
+        </div>
+      </div>
+      <aside class="bag__side" aria-label="Order summary">
+        <div class="card bag__summary" data-bag-summary>
+          <h2>Summary</h2>
+          <dl class="bag__totals">
+            <div><dt>Items</dt><dd data-bag-items>0</dd></div>
+            <div class="bag__sub"><dt>Subtotal</dt><dd data-bag-subtotal>$0.00</dd></div>
+          </dl>
+          <p class="bag__small">The final total is confirmed at checkout.</p>
+          <a class="btn btn--pink bag__checkout" href="https://schoolgloss.com/shop" target="_blank" rel="noopener" data-bag-checkout>Check out on schoolgloss.com</a>
+          <p class="bag__honest">Online checkout on this new site isn’t connected yet, so for now you’ll finish your order on our current store. Your bag here doesn’t carry over.</p>
+        </div>
+        <div class="card card--lilac bag__account" id="account">
+          <h2>Account</h2>
+          <p>Accounts and order tracking arrive with the new online store.</p>
+          <p>Questions about an order? <a href="contact.html">Email Smriti</a>, a real mom answers.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

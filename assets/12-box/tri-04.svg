@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23" height="20.2941" viewBox="0 0 23 20.2941" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Triangle &#194;&#183; was Point 04">
+<g id="Shape">
+<use xlink:href="#stroke0_0_1345" fill="#FF00CF"/>
+<mask id="stroke1_0_1345" fill="white">
+<use xlink:href="#stroke0_0_1345"/>
+</mask>
+<path d="M4.35325 20.2941H18.6468C20.5905 20.2941 21.8121 18.1978 20.8538 16.5067L13.707 3.89478C12.7353 2.17997 10.2647 2.17997 9.29296 3.89478L2.14621 16.5067C1.18792 18.1978 2.40951 20.2941 4.35325 20.2941Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_1345)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_1345" d="M9.29296 3.89478C10.2647 2.17997 12.7353 2.17997 13.707 3.89478L20.8538 16.5067C21.8121 18.1978 20.5905 20.2941 18.6468 20.2941H4.35325C2.40951 20.2941 1.18792 18.1978 2.14621 16.5067L9.29296 3.89478Z"/>
+</defs>
+</svg>

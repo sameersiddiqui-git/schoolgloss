@@ -1,0 +1,72 @@
+/* 07b · About us (energetic) — Figma 537:20038 (1440 × 760) */
+.s-about{background:#fff;overflow:hidden;position:relative}
+.s-about__inner{display:grid;grid-template-columns:620px 560px;column-gap:80px;align-items:start;min-height:760px}
+
+/* Left collage: 620-wide art box, every size in --u so it scales as one piece */
+.s-about__art{container-type:inline-size;width:100%;max-width:620px}
+.s-about__art-in{--u:calc(100cqw / 620);position:relative;height:calc(760 * var(--u))}
+.s-about__layer{position:absolute}
+.s-about__layer--back{left:calc(64.29 * var(--u));top:calc(86.24 * var(--u));width:calc(520 * var(--u));height:calc(580 * var(--u))}
+.s-about__layer--photo{left:calc(44.47 * var(--u));top:calc(103.21 * var(--u));width:calc(520 * var(--u));height:calc(580 * var(--u))}
+.s-about__layer--sticker{left:calc(455.88 * var(--u));top:calc(39.38 * var(--u));width:calc(160 * var(--u));height:calc(160 * var(--u));z-index:2}
+
+/* purple card at 50%, wave pattern at 45% on top of the fill */
+.s-about__backdrop{width:100%;height:100%;border-radius:calc(36 * var(--u));transform:rotate(-5deg);opacity:.5;
+  background:var(--purple-500);position:relative;overflow:hidden}
+.s-about__backdrop::after{content:"";position:absolute;inset:0;background:url(../assets/14-about/wave.webp) center/cover no-repeat;opacity:.45}
+
+.s-about__photo{width:100%;height:100%;border-radius:calc(36 * var(--u));overflow:hidden;position:relative;transform:rotate(3deg);
+  box-shadow:0 16px 40px rgba(23,0,56,.18);transition:transform .6s var(--ease-spring),box-shadow .6s var(--ease-out)}
+.s-about__photo img{position:absolute;left:-.34%;top:-11.91%;width:100%;height:112.13%;max-width:none;transition:transform .8s var(--ease-out)}
+.s-about__photo:hover{transform:rotate(0deg) scale(1.02);box-shadow:0 26px 60px rgba(23,0,56,.26)}
+.s-about__photo:hover img{transform:scale(1.04)}
+
+.s-about__sticker{width:100%;height:100%;position:relative;transform:rotate(-12deg);animation:s-about-wobble 3.2s ease-in-out infinite;transform-origin:50% 60%}
+.s-about__sticker img{position:absolute;left:calc(-3.98 * var(--u));top:calc(-25.48 * var(--u));width:calc(195.3 * var(--u));height:calc(199.02 * var(--u));max-width:none;object-fit:contain;
+  transition:transform .5s var(--ease-spring);cursor:pointer}
+.s-about__sticker:hover img{transform:scale(1.12) rotate(14deg)}
+@keyframes s-about-wobble{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-4deg) scale(1.05)}}
+
+/* Copy column */
+.s-about__copy{margin-top:77px;width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.s-about__tag{background:var(--pink-500);color:#fff;border-radius:999px;padding:7px 14px;font:800 12px/16px var(--f-body);letter-spacing:1.2px;text-transform:uppercase}
+.s-about__title{font:italic 900 60px/64px var(--f-display);color:var(--ink)}
+.s-about__p{font:400 18px/30px var(--f-body);color:var(--ink)}
+.s-about__quote{position:relative;overflow:hidden;isolation:isolate;width:100%;background:var(--purple-500);border-radius:24px;padding:22px 28px;
+  display:flex;flex-direction:column;gap:6px;margin:0;transition:transform .45s var(--ease-spring),box-shadow .45s}
+.s-about__quote-bg{position:absolute;left:-17.45px;top:-20.06px;width:681.63px;height:227.21px;max-width:none;object-fit:cover;opacity:.25;mix-blend-mode:color-dodge;
+  z-index:-1;pointer-events:none;transition:transform 1.2s var(--ease-out)}
+.s-about__quote:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 40px -14px rgba(105,0,255,.55)}
+.s-about__quote:hover .s-about__quote-bg{transform:translateX(-40px)}
+.s-about__quote-text{font:italic 500 26px/34px var(--f-display);color:#fff}
+.s-about__quote-src{font:700 13px/18px var(--f-body);letter-spacing:.52px;text-transform:uppercase;color:#fff}
+.s-about__btns{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.s-about__btn{height:auto;padding:16px 28px;line-height:20px;letter-spacing:.2px}
+.s-about__btn.btn--outline{padding:16px 28px}
+.s-about__btn.btn--outline:hover{background:var(--purple-500);color:#fff;border-color:var(--purple-500)}
+
+/* Narrower screens: collage on top, copy below */
+@media (max-width:1240px){
+  .s-about__inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+  .s-about__copy{width:auto}
+  .s-about__title{font-size:52px;line-height:56px}
+}
+@media (max-width:900px){
+  .s-about__inner{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:24px 56px}
+  .s-about__art{margin-inline:auto}
+  .s-about__art-in{height:calc(720 * var(--u))}
+  .s-about__copy{margin-top:8px}
+}
+@media (max-width:640px){
+  .s-about__title{font-size:40px;line-height:44px}
+  .s-about__p{font-size:16px;line-height:26px}
+  .s-about__quote-text{font-size:22px;line-height:30px}
+  .s-about__quote-src{white-space:normal}
+}
+.is-static .s-about__sticker{transform:rotate(-12deg)}
+/* pointer parallax depths (js sets --mx/--my in -0.5…0.5) */
+.s-about__art-in{--mx:0;--my:0}
+.s-about__layer{transition:translate .9s var(--ease-out)}
+.s-about__layer--back{translate:calc(var(--mx) * -16px) calc(var(--my) * -16px)}
+.s-about__layer--photo{translate:calc(var(--mx) * 10px) calc(var(--my) * 10px)}
+.s-about__layer--sticker{translate:calc(var(--mx) * 26px) calc(var(--my) * 26px)}

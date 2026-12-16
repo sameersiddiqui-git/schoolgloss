@@ -1,0 +1,19 @@
+/* ===== 01 Announcement · marquee (Figma 568:12820) ===== */
+.s-ann{position:relative;z-index:101;height:40px;background:var(--purple-500);color:#fff;overflow:hidden}
+.s-ann__marquee{height:100%;align-items:center}
+.s-ann__track{height:100%}
+.s-ann__track>*{margin-right:28px;flex:none}
+.s-ann__item{font:700 13px/normal var(--f-body);white-space:nowrap;letter-spacing:0}
+.s-ann__tile{position:relative;display:grid;place-items:center;width:14px;height:14px;border-radius:3.231px;background:#fff;
+  animation:s-ann-tile 3.2s var(--ease-spring) infinite}
+.s-ann__tile img{width:7.808px;height:7.808px}
+.s-ann__tile:nth-of-type(2n){animation-delay:-.8s}
+.s-ann__tile:nth-of-type(3n){animation-delay:-1.6s}
+.s-ann__tile:nth-of-type(4n){animation-delay:-2.4s}
+/* pixel sparkle: a quick quarter-turn "twinkle" then rest */
+@keyframes s-ann-tile{0%,62%,100%{transform:rotate(0) scale(1)}72%{transform:rotate(90deg) scale(1.35)}82%{transform:rotate(90deg) scale(1)}}
+/* entrance: the strip of text drops in from above on first paint */
+.js .s-ann__marquee{animation:s-ann-in .8s var(--ease-out) both}
+@keyframes s-ann-in{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+.s-ann__marquee:hover .s-ann__tile{animation-play-state:paused}
+@media (max-width:640px){.s-ann{height:36px}.s-ann__item{font-size:12px}}

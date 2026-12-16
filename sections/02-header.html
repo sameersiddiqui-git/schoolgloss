@@ -1,0 +1,76 @@
+<!-- 01 Header · one row (Figma 609:22426) + Shop dropdown (629:21854) — shared on every page -->
+<header class="s-hdr" id="site-header">
+  <div class="wrap s-hdr__bar">
+    <a class="s-hdr__logo" href="index.html" aria-label="The School Gloss Company — home" data-nav="home">
+      <img src="assets/02-header/logo.webp" alt="School Gloss" width="88" height="48">
+    </a>
+
+    <nav class="s-hdr__nav" aria-label="Main">
+      <ul class="s-hdr__links">
+        <li class="s-hdr__shop" data-shop>
+          <button class="s-hdr__link s-hdr__trigger" type="button" aria-expanded="false" aria-controls="shop-menu" aria-haspopup="true" id="shop-trigger">
+            <span>Shop</span><img class="s-hdr__caret" src="assets/02-header/caret.svg" alt="" width="10" height="8">
+          </button>
+          <div class="s-hdr__drop" id="shop-menu" role="menu" aria-labelledby="shop-trigger">
+            <a class="s-hdr__item" href="contact.html#bulk" role="menuitem" tabindex="-1">
+              <span class="s-hdr__tile"><img src="assets/02-header/tile-bag.svg" alt="" width="22.3077" height="22.3077"></span>
+              <span class="s-hdr__itxt"><b>Buy in bulk</b><small>Class packs, party favours &amp; teams</small></span>
+              <img class="s-hdr__arrow" src="assets/02-header/arrow.svg" alt="" width="9" height="10">
+            </a>
+            <a class="s-hdr__item" href="gift-sets.html" role="menuitem" tabindex="-1">
+              <span class="s-hdr__tile"><img src="assets/02-header/tile-gift.svg" alt="" width="22.3077" height="22.3077"></span>
+              <span class="s-hdr__itxt"><b>Buy to share</b><small>Gift tins &amp; sets made for giving</small></span>
+              <img class="s-hdr__arrow" src="assets/02-header/arrow.svg" alt="" width="9" height="10">
+            </a>
+          </div>
+        </li>
+        <li><a class="s-hdr__link" href="shop.html" data-nav="shop">Best sellers</a></li>
+        <li><a class="s-hdr__link" href="gift-sets.html" data-nav="gifts">Gift sets</a></li>
+        <li><a class="s-hdr__link" href="about.html" data-nav="about">Our story</a></li>
+        <li><a class="s-hdr__link" href="ingredients.html" data-nav="ingredients">Ingredients</a></li>
+        <li><a class="s-hdr__link" href="faq.html" data-nav="faq">FAQ</a></li>
+        <li><a class="s-hdr__link" href="boutiques.html" data-nav="boutique">Boutique</a></li>
+      </ul>
+    </nav>
+
+    <div class="s-hdr__actions">
+      <a class="s-hdr__link s-hdr__account" href="bag.html">Account</a>
+      <a class="s-hdr__bag" href="bag.html" aria-label="Bag, 0 items" data-bag data-nav="bag">
+        <span class="s-hdr__bagico"><img src="assets/02-header/icon-bag.svg" alt="" width="11.1538" height="11.1538"></span>
+        <span>Bag · <span data-bag-count>0</span></span>
+      </a>
+      <button class="s-hdr__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="s-hdr__mobile" id="mobile-menu" hidden>
+    <ul class="s-hdr__mlist">
+      <li>
+        <button class="s-hdr__mlink s-hdr__msub" type="button" aria-expanded="false" aria-controls="mobile-shop">
+          <span>Shop</span><img class="s-hdr__caret" src="assets/02-header/caret.svg" alt="" width="10" height="8">
+        </button>
+        <div class="s-hdr__mshop" id="mobile-shop" hidden>
+          <a class="s-hdr__item" href="contact.html#bulk">
+            <span class="s-hdr__tile"><img src="assets/02-header/tile-bag.svg" alt="" width="22.3077" height="22.3077"></span>
+            <span class="s-hdr__itxt"><b>Buy in bulk</b><small>Class packs, party favours &amp; teams</small></span>
+            <img class="s-hdr__arrow" src="assets/02-header/arrow.svg" alt="" width="9" height="10">
+          </a>
+          <a class="s-hdr__item" href="gift-sets.html">
+            <span class="s-hdr__tile"><img src="assets/02-header/tile-gift.svg" alt="" width="22.3077" height="22.3077"></span>
+            <span class="s-hdr__itxt"><b>Buy to share</b><small>Gift tins &amp; sets made for giving</small></span>
+            <img class="s-hdr__arrow" src="assets/02-header/arrow.svg" alt="" width="9" height="10">
+          </a>
+        </div>
+      </li>
+      <li><a class="s-hdr__mlink" href="shop.html" data-nav="shop">Best sellers</a></li>
+      <li><a class="s-hdr__mlink" href="gift-sets.html" data-nav="gifts">Gift sets</a></li>
+      <li><a class="s-hdr__mlink" href="about.html" data-nav="about">Our story</a></li>
+      <li><a class="s-hdr__mlink" href="ingredients.html" data-nav="ingredients">Ingredients</a></li>
+      <li><a class="s-hdr__mlink" href="faq.html" data-nav="faq">FAQ</a></li>
+      <li><a class="s-hdr__mlink" href="boutiques.html" data-nav="boutique">Boutique</a></li>
+      <li><a class="s-hdr__mlink" href="bag.html">Account</a></li>
+    </ul>
+  </div>
+</header>

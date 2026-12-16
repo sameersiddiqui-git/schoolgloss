@@ -1,0 +1,88 @@
+/* PDP · product detail top — same language as landing "02b The Pencil" (Figma 609:22512):
+   dashed ring + wave product frame, Alegreya name, Anton sub + spec grid, ink-outline stepper, pink pill button. */
+.pdp{background:#fff;color:var(--ink)}
+.pdp__in{max-width:var(--design-w);margin-inline:auto;padding:40px 100px 112px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,520px);column-gap:80px;justify-content:center}
+.pdp__crumbs{grid-column:1 / -1;margin-bottom:40px}
+
+/* gallery */
+.pdp__gallery{display:flex;flex-direction:column;align-items:center;gap:20px}
+.pdp__stage{position:relative;width:100%;max-width:470px;aspect-ratio:392/552;border-radius:16%/11.5%}
+.pdp__ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pdp__ring rect{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3.2}
+.pdp__card{position:absolute;left:4.08%;top:2.9%;width:91.84%;height:94.2%;border:1.5px solid var(--ink);border-radius:13.9%/9.6%;background:#fff;overflow:hidden}
+.pdp__wave{position:absolute;inset:0;opacity:.3}
+.pdp__wave img{width:100%;height:100%;object-fit:cover}
+.pdp__img{position:absolute;left:50%;top:50%;max-width:none;object-fit:contain;opacity:0;visibility:hidden;transition:opacity .35s var(--ease-out),visibility .35s;
+  filter:drop-shadow(18px 26px 20px rgba(23,0,56,.3));transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.pdp__img.is-active{opacity:1;visibility:visible}
+.pdp__img--pencil{height:84%;width:auto;--r:20deg}
+.pdp__img--slim{height:86%}
+.pdp__img--tins{width:80%;height:auto;--r:-4deg}
+.pdp__img--charm{width:74%;height:auto;--r:6deg}
+.pdp__img--photo{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.pdp__img--contain{object-fit:contain;padding:12%;background:var(--purple-50)}
+.pdp__thumbs{display:flex;gap:12px}
+.pdp__thumb{width:72px;height:72px;border-radius:18px;overflow:hidden;background:var(--purple-50);border:2px solid transparent;transition:border-color .2s,transform .2s var(--ease-out)}
+.pdp__thumb:hover{transform:translateY(-2px)}
+.pdp__thumb[aria-pressed="true"]{border-color:var(--purple-500)}
+.pdp__thumb img{width:100%;height:100%;object-fit:cover}
+.pdp__thumb--pencil img,.pdp__thumb--tins img,.pdp__thumb--charm img{object-fit:contain;padding:8px}
+
+/* info / buy box */
+.pdp__info{display:flex;flex-direction:column;align-items:flex-start;padding-top:12px}
+.pdp__title{margin-top:18px;font:italic 900 80px/84px var(--f-display);letter-spacing:-1px}
+.pdp__sub{margin-top:8px;font:400 26px/32px var(--f-anton);letter-spacing:.52px;text-transform:uppercase}
+.pdp__price{margin-top:18px;font:800 36px/40px var(--f-display);color:var(--purple-500)}
+.pdp__body{margin-top:18px;max-width:500px;font:400 17px/30px var(--f-body)}
+.pdp__specs{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:440px;margin:32px 0 0;border-top:1px solid var(--ink)}
+.pdp__spec{display:flex;flex-direction:column;gap:6px;padding:18px 0;min-height:88px;border-bottom:1px solid var(--ink);text-transform:uppercase}
+.pdp__spec:nth-child(even){border-left:1px solid var(--ink);padding-left:22px}
+.pdp__spec dt{font:800 12px/16px var(--f-body);letter-spacing:.96px}
+.pdp__spec dd{margin:0;font:400 24px/30px var(--f-anton);letter-spacing:.24px}
+.pdp__free{margin-top:16px;font:800 12px/16px var(--f-body);letter-spacing:.96px;text-transform:uppercase}
+.pdp__buy{display:flex;gap:12px;align-items:center;width:100%;max-width:440px;margin-top:26px}
+.pdp__qty{display:flex;align-items:center;justify-content:space-between;width:116px;height:52px;padding:0 6px;flex:none;border:1.5px solid var(--ink);border-radius:999px}
+.pdp__qty button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;transition:background-color .2s}
+.pdp__qty button:hover{background:var(--purple-50)}
+.pdp__qty button:disabled{opacity:.3;cursor:default;background:none}
+.pdp__qty img{width:16px;height:16px}
+.pdp__qty output{min-width:14px;text-align:center;font:800 17px/23px var(--f-body);font-variant-numeric:tabular-nums}
+.pdp__add{flex:1 1 0;min-width:0;height:52px;padding:0 22px;box-shadow:none}
+.pdp__add span{white-space:nowrap}
+.pdp__add.is-added{background:var(--ink)}
+.pdp__extra{display:flex;align-items:center;gap:10px;margin-top:18px;font:700 14px/20px var(--f-body);color:#5c62a3}
+.pdp__extra img{width:20px;height:20px}
+.pdp__review{margin-top:28px;max-width:440px;padding:22px 26px;border-radius:24px;background:var(--pink-50)}
+.pdp__review blockquote{margin:0;font:italic 500 20px/28px var(--f-display);color:var(--ink)}
+.pdp__review figcaption{margin-top:10px;font:800 13px/18px var(--f-body);color:var(--ink)}
+
+@media (max-width:1100px){
+  .pdp__in{padding:32px 40px 88px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+  .pdp__title{font-size:64px;line-height:68px}
+}
+@media (max-width:760px){
+  .pdp__in{grid-template-columns:minmax(0,1fr);padding:24px 20px 72px;row-gap:32px}
+  .pdp__crumbs{margin-bottom:0}
+  .pdp__stage{max-width:360px}
+  .pdp__title{font-size:clamp(44px,12vw,60px);line-height:1}
+  .pdp__sub{font-size:22px}
+  .pdp__spec dd{font-size:21px}
+  .pdp__buy{max-width:none}
+}
+
+/* PDP · details band */
+.pdp-details__more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin-top:40px}
+
+/* PDP · you might also like (hype cards in a grid; current product hidden) */
+.pdp-more{--s-hype-muted:#5c62a3;--s-hype-add:#d100aa;background:#fff}
+.pdp-more [hidden]{display:none!important}
+.shop-card--photo .s-hype__float{inset:16px;left:16px;top:16px;width:auto;height:auto;margin:0}
+.shop-card--photo .s-hype__product{object-fit:cover;border-radius:16px}
+.shop-card--photo .s-hype__tri{display:none}
+.pdp-more .s-hype__track--grid .s-hype__card{min-width:0}
+.shop-card__was{margin-left:6px;font:600 15px/1 var(--f-body);color:#5c62a3}
+
+/* .s-hype__track (css/sec-07-hype.css, loaded after site.css) would win over .s-hype__track--grid: raise specificity here */
+.pdp-more .s-hype__track.s-hype__track--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px;transform:none}
+@media (max-width:1100px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.pdp-more .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}}

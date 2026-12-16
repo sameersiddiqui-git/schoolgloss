@@ -1,0 +1,115 @@
+/* ===== School Gloss — shared page components (used by every page beyond the landing) =====
+   Built from the Figma system on page 609:22387: Alegreya Black Italic display, Nunito Sans body, Anton labels,
+   pill tags (SG V2/Label 13/16 +1.5), 28px white cards with a soft purple shadow, rounded ▲ shapes. */
+.skip{position:absolute;left:12px;top:-60px;z-index:2000;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font:800 14px/1 var(--f-body)}
+.skip:focus{top:12px}
+
+/* Pills + placeholder notes */
+.pill{display:inline-flex;align-items:center;width:fit-content;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.pill--ink{background:var(--ink);color:var(--purple-50)}
+.pill--pink{background:var(--pink-100);color:var(--pink-700)}
+.pill--purple{background:var(--purple-50);color:var(--purple-700)}
+.pill--white{background:#fff;color:var(--purple-700)}
+.note{font:800 12px/16px var(--f-body);letter-spacing:.96px;text-transform:uppercase;color:var(--purple-500)}
+
+/* Page hero (same language as the About hero A1: lilac field, ink pill, big italic headline, ▲ art) */
+.p-hero{position:relative;overflow:hidden;background:var(--purple-50)}
+.p-hero--wave{background:var(--wave-50)}
+.p-hero--pink{background:var(--pink-50)}
+.p-hero__in{position:relative;max-width:var(--design-w);margin-inline:auto;padding:88px 100px 96px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center;min-height:460px}
+.p-hero__in--solo{grid-template-columns:minmax(0,860px)}
+.p-hero__copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.p-hero__title{font:italic 900 72px/76px var(--f-display);letter-spacing:-1.2px;color:var(--ink)}
+.p-hero__title em{font-style:inherit;color:var(--purple-500)}
+.p-hero__sub{max-width:640px;font:400 20px/32px var(--f-body);color:var(--ink)}
+.p-hero__art{position:relative;height:340px}
+.p-hero__tri{position:absolute;inset:6% 0 0 6%;background:url(../assets/about/tri-pink.svg) center/contain no-repeat;transform:rotate(10deg)}
+.p-hero__tri--wave{background-image:url(../assets/about/tri-wave.svg)}
+.p-hero__tri--purple{background-image:url(../assets/about/m-purple.svg)}
+.p-hero__prod{position:absolute;left:50%;top:50%;max-height:120%;width:auto;transform:translate(-50%,-50%) rotate(12deg);filter:drop-shadow(0 18px 24px rgba(23,0,56,.18))}
+.p-hero__prod--flat{transform:translate(-50%,-50%);max-height:88%}
+.p-hero__splash{position:absolute;right:-12px;top:-28px;width:132px;height:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font:700 14px/20px var(--f-body);color:#5c62a3}
+.crumbs a{color:var(--purple-500)}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span[aria-hidden]{opacity:.5}
+
+/* Generic section + centred head */
+.sec{position:relative;max-width:var(--design-w);margin-inline:auto;padding:96px 100px}
+.sec--tight{padding-top:64px;padding-bottom:64px}
+.band{background:var(--wave-50)}
+.band--lilac{background:var(--purple-50)}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-bottom:48px}
+.sec-head--left{align-items:flex-start;text-align:left}
+.sec-head h2{font:italic 900 56px/62px var(--f-display);letter-spacing:-1px;color:var(--ink)}
+.sec-head p:not(.pill):not(.note){max-width:640px;font:400 18px/28px var(--f-body);color:#5c62a3}
+
+/* Cards */
+.card{background:#fff;border-radius:28px;padding:28px;box-shadow:0 18px 40px -10px rgba(105,0,255,.08)}
+.card--lilac{background:var(--purple-50);box-shadow:none}
+.card--pink{background:var(--pink-50);box-shadow:none}
+.card h3{font:italic 800 28px/32px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
+.card p:not(.pill):not(.note){font:400 16px/26px var(--f-body);color:var(--ink)}
+.card>*+*{margin-top:10px}
+.grid{display:grid;gap:24px}
+.grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:14.8px;background:#fff;box-shadow:0 6px 14px -6px rgba(105,0,255,.25)}
+.tile-ico img{width:36px;height:36px}
+.card--lilac .tile-ico{background:#fff}
+
+/* Product grid: reuses the "Worth the hype" card (css/sec-07-hype.css) laid out as a grid */
+.s-hype__track--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px;transform:none!important}
+.s-hype__track--grid .s-hype__card{flex:none}
+.s-hype__card a.s-hype__media{display:block}
+.s-hype__name a:hover{color:var(--purple-500)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filters button{height:40px;padding:0 18px;border-radius:999px;background:var(--purple-50);color:var(--purple-700);font:800 14px/1 var(--f-body);transition:background-color .2s,color .2s}
+.filters button:hover{background:var(--purple-100)}
+.filters button[aria-pressed="true"]{background:var(--purple-500);color:#fff}
+
+/* Forms */
+.form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font:800 14px/20px var(--f-body);color:var(--ink)}
+.field input,.field textarea,.field select{width:100%;padding:14px 18px;border:2px solid var(--purple-100);border-radius:18px;background:#fff;font:500 16px/24px var(--f-body);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--purple-500);box-shadow:0 0 0 4px rgba(105,0,255,.12)}
+.field input[aria-invalid="true"]{border-color:var(--pink-500)}
+.form__msg{min-height:20px;font:700 14px/20px var(--f-body);color:var(--pink-700)}
+.form__thanks{display:flex;align-items:center;gap:12px;padding:18px 22px;border-radius:20px;background:var(--purple-50);font:700 16px/24px var(--f-body);color:var(--ink)}
+.form__thanks b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#16a34a;color:#fff;flex:none}
+
+/* Prose (policies) */
+.prose{max-width:760px}
+.prose h2{font:italic 900 40px/46px var(--f-display);letter-spacing:-.6px;color:var(--ink);margin:56px 0 14px;scroll-margin-top:110px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font:italic 800 24px/30px var(--f-display);color:var(--ink);margin:28px 0 8px}
+.prose p:not(.pill):not(.note),.prose li{font:400 17px/28px var(--f-body);color:var(--ink)}
+.prose p+p{margin-top:12px}
+.prose ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.prose ul li{position:relative;padding-left:24px}
+.prose ul li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:11px;background:url(../assets/07-hype/shade-darling.svg) center/contain no-repeat}
+.prose a{color:var(--purple-500);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.todo{display:block;margin-top:14px;padding:14px 18px;border:2px dashed var(--purple-200);border-radius:16px;background:var(--purple-50);font:700 14px/22px var(--f-body);color:var(--purple-700)}
+
+@media (max-width:1100px){
+  .p-hero__in{padding:72px 40px 80px;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+  .p-hero__title{font-size:60px;line-height:64px}
+  .sec{padding:80px 40px}
+  .s-hype__track--grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .p-hero__in{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px;gap:24px}
+  .p-hero__art{height:240px;max-width:360px;width:100%;margin-inline:auto}
+  .p-hero__title{font-size:46px;line-height:50px}
+  .p-hero__sub{font-size:17px;line-height:27px}
+  .sec{padding:64px 20px}
+  .sec-head h2{font-size:40px;line-height:46px}
+  .grid--2,.grid--3,.grid--4{grid-template-columns:minmax(0,1fr)}
+  .s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+  .prose h2{font-size:32px;line-height:38px}
+}

@@ -1,0 +1,67 @@
+/* 12 · Join the class + wholesale — Figma 555:23234 (1440 × 577) */
+.s-join{background:#fff;overflow-x:clip}
+.s-join__inner{position:relative;display:flex;gap:24px;align-items:stretch;padding-top:96px;padding-bottom:96px}
+.s-join__card{position:relative;flex:1 1 0;min-width:0;overflow:hidden;isolation:isolate;border-radius:32px;padding:56px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:18px;transition:transform .55s var(--ease-spring),box-shadow .55s}
+.s-join__card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -24px rgba(105,0,255,.45)}
+.s-join__card--join{background:var(--purple-500);color:#fff}
+.s-join__wave{position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.3;background:url(../assets/17-join/wave.webp) 100% 80%/210% auto no-repeat;
+  transition:transform 1.6s var(--ease-out)}
+.s-join__card--join:hover .s-join__wave{transform:scale(1.08) rotate(-2deg)}
+.s-join__card--shop{background:var(--pink-50);color:var(--ink)}
+.s-join__card--shop:hover{box-shadow:0 28px 50px -24px rgba(255,0,207,.35)}
+
+.s-join__title{font:italic 900 48px/1 var(--f-display);color:#fff;white-space:nowrap}
+.s-join__title--ink{font-size:44px;line-height:1.04;color:var(--ink);white-space:normal}
+.s-join__lead{font:400 17px/normal var(--f-body)}
+.s-join__note{font:400 14px/normal var(--f-body)}
+.s-join__eyebrow{font:700 14px/normal var(--f-body);letter-spacing:1.68px;text-transform:uppercase;color:var(--purple-500)}
+.s-join__body{font:400 17px/1.55 var(--f-body)}
+
+.s-join__form{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border-radius:999px;padding:6px 6px 6px 24px;
+  transition:box-shadow .3s,transform .4s var(--ease-spring)}
+.s-join__form:focus-within{box-shadow:0 0 0 4px rgba(255,0,207,.45)}
+.s-join__form.is-error{animation:s-join-shake .45s ease}
+@keyframes s-join-shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.s-join__input{flex:1 1 0;min-width:0;border:0;outline:0;background:transparent;font:400 16px/normal var(--f-body);color:var(--ink);padding:0}
+.s-join__input::placeholder{color:var(--ink);opacity:1}
+.s-join__form:focus-within .s-join__input::placeholder{opacity:.45}
+.s-join__btn{flex:none;height:auto;padding:16px 28px;line-height:20px;letter-spacing:.2px}
+.s-join__btn.btn--outline:hover{background:var(--purple-500);color:#fff;border-color:var(--purple-500)}
+.s-join__msg{font:700 14px/20px var(--f-body);min-height:0;margin-top:-8px}
+.s-join__msg:empty{display:none}
+.s-join__msg--ink{color:var(--pink-700);margin-top:10px}
+
+/* Thank-you state */
+.s-join__thanks{display:flex;align-items:center;gap:14px;width:100%;background:#fff;color:var(--ink);border-radius:999px;padding:10px 24px 10px 10px;
+  font:800 16px/20px var(--f-body)}
+.s-join__thanks b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--pink-500);color:#fff;font:400 22px/1 var(--f-anton)}
+.s-join__card--shop .s-join__thanks{background:#fff;box-shadow:0 0 0 2px var(--purple-500) inset}
+.s-join__card--shop .s-join__thanks b{background:var(--purple-500)}
+.s-join__ws{width:100%;display:flex;flex-direction:column;align-items:flex-start}
+.s-join__form--ws{box-shadow:0 0 0 2px var(--purple-500) inset}
+.s-join__form--ws:focus-within{box-shadow:0 0 0 2px var(--purple-500) inset,0 0 0 5px rgba(105,0,255,.25)}
+
+.s-join [hidden]{display:none!important}
+.s-join__splash{position:absolute;right:20.68px;top:39.62px;width:149.32px;height:149.32px;pointer-events:none;z-index:2}
+.s-join__splash img{position:absolute;left:50%;top:50%;width:104.54px;height:106.63px;max-width:none;object-fit:contain;
+  transform:translate(-50%,-50%) rotate(135deg);animation:s-join-wiggle 3s ease-in-out infinite}
+@keyframes s-join-wiggle{0%,100%{transform:translate(-50%,-50%) rotate(135deg) scale(1)}50%{transform:translate(-50%,-50%) rotate(147deg) scale(1.08)}}
+
+@media (max-width:1100px){
+  .s-join__card{padding:44px}
+  .s-join__title{white-space:normal}
+}
+@media (max-width:900px){
+  .s-join__inner{flex-direction:column;padding-top:72px;padding-bottom:72px}
+  .s-join__card{flex:none}
+  .s-join__splash{right:4px;top:28px;width:110px;height:110px}
+  .s-join__splash img{width:78px;height:80px}
+}
+@media (max-width:640px){
+  .s-join__card{padding:32px 22px;border-radius:26px}
+  .s-join__title{font-size:40px}
+  .s-join__title--ink{font-size:34px}
+  .s-join__form{padding-left:18px}
+  .s-join__btn{padding:14px 20px}
+}

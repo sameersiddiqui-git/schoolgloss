@@ -1,0 +1,46 @@
+/* 04 · Four bold bands (Figma 568:11319) — 1440×880, four tilted marquee bands */
+.s-bands{
+  --u:clamp(.5px, calc(100vw / 1440), 1px);
+  position:relative;height:calc(880 * var(--u));overflow:hidden;background:var(--white);
+}
+.s-bands__band{
+  position:absolute;left:calc(50% + var(--x) * var(--u));top:calc(var(--y) * var(--u));
+  width:max(calc(2600 * var(--u)), 140vw);
+  padding:calc(10 * var(--u)) 0 calc(6 * var(--u));
+  translate:-50% -50%;rotate:var(--r);
+  display:flex;align-items:center;overflow:hidden;
+  background:var(--bg);color:var(--fg,var(--purple-500));
+  will-change:transform;
+}
+.s-bands__band--clean{--bg:var(--pink-200)}
+.s-bands__band--natural{--bg:var(--wave-300)}
+.s-bands__band--confident{--bg:var(--bpurple-200)}
+.s-bands__band--fun{--bg:var(--purple-500);--fg:var(--white)}
+/* Track starts where Figma puts the first word (band is 1800 wide in Figma, centred) */
+.s-bands__track{
+  display:flex;flex:none;align-items:center;gap:calc(34 * var(--u));
+  margin-left:calc(50% + (var(--pl) - 900) * var(--u));
+  will-change:transform;
+}
+.s-bands__word{
+  display:block;font-family:var(--f-anton);font-weight:400;text-transform:uppercase;white-space:nowrap;
+  font-size:calc(132 * var(--u));line-height:calc(150 * var(--u));
+  transition:transform .5s var(--ease-spring);
+}
+.s-bands__tile{
+  flex:none;display:grid;place-items:center;
+  width:calc(116.48 * var(--u));height:calc(116.48 * var(--u));
+  border-radius:calc(26.88 * var(--u));background:var(--white);
+  transition:transform .45s var(--ease-spring);
+}
+.s-bands__tile img{width:calc(64.96 * var(--u));height:calc(64.96 * var(--u));animation:s-bands-hop 1.2s steps(1,end) infinite}
+.s-bands__tile:nth-child(4n) img{animation-delay:-.3s}
+.s-bands__tile:nth-child(8n+2) img{animation-delay:-.6s}
+.s-bands__tile:nth-child(8n+6) img{animation-delay:-.9s}
+/* 8-bit hop: two-frame sprite bounce */
+@keyframes s-bands-hop{0%{transform:translateY(0)}50%{transform:translateY(calc(-5 * var(--u)))}100%{transform:translateY(0)}}
+/* hover: tiles pop like stickers, words lean */
+@media (hover:hover){
+  .s-bands__tile:hover{transform:scale(1.14) rotate(-8deg)}
+  .s-bands__word:hover{transform:skewX(-8deg) translateY(calc(-4 * var(--u)))}
+}

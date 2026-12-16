@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Vector" d="M30 12H12V18H30V12Z" fill="#170038"/>
+<path id="Vector_2" d="M60 12H42V18H60V12Z" fill="#170038"/>
+<path id="Vector_3" d="M12 18H6V24H12V18Z" fill="#170038"/>
+<path id="Vector_4" d="M30 18H12V24H30V18Z" fill="#FF00CF"/>
+<path id="Vector_5" d="M42 18H30V24H42V18Z" fill="#170038"/>
+<path id="Vector_6" d="M60 18H42V24H60V18Z" fill="#FF00CF"/>
+<path id="Vector_7" d="M66 18H60V24H66V18Z" fill="#170038"/>
+<path id="Vector_8" d="M6 24H0V30H6V24Z" fill="#170038"/>
+<path id="Vector_9" d="M18 24H6V30H18V24Z" fill="#FF00CF"/>
+<path id="Vector_10" d="M24 24H18V30H24V24Z" fill="white"/>
+<path id="Vector_11" d="M66 24H24V30H66V24Z" fill="#FF00CF"/>
+<path id="Vector_12" d="M72 24H66V30H72V24Z" fill="#170038"/>
+<path id="Vector_13" d="M72 30H0V36H72V30Z" fill="#170038"/>
+<path id="Vector_14" d="M6 36H0V42H6V36Z" fill="#170038"/>
+<path id="Vector_15" d="M66 36H6V42H66V36Z" fill="#FF00CF"/>
+<path id="Vector_16" d="M72 36H66V42H72V36Z" fill="#170038"/>
+<path id="Vector_17" d="M12 42H6V48H12V42Z" fill="#170038"/>
+<path id="Vector_18" d="M30 42H12V48H30V42Z" fill="#FF00CF"/>
+<path id="Vector_19" d="M36 42H30V48H36V42Z" fill="white"/>
+<path id="Vector_20" d="M60 42H36V48H60V42Z" fill="#FF00CF"/>
+<path id="Vector_21" d="M66 42H60V48H66V42Z" fill="#170038"/>
+<path id="Vector_22" d="M24 48H12V54H24V48Z" fill="#170038"/>
+<path id="Vector_23" d="M48 48H24V54H48V48Z" fill="#FF00CF"/>
+<path id="Vector_24" d="M60 48H48V54H60V48Z" fill="#170038"/>
+<path id="Vector_25" d="M48 54H24V60H48V54Z" fill="#170038"/>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+/* 06 Review split (Figma 568:13311) — collage on a scaled 1440 stage, stacks on small screens */
+.s-review{position:relative;z-index:1;background:#fff;overflow-x:clip;overflow-y:visible}
+.s-review .stage__in>*{position:absolute}
+.s-review__photo{left:61px;top:116px;width:743.593px;height:477.389px}
+.s-review__photo img{width:100%;height:100%;transition-duration:1.1s}
+.s-review__card{left:635px;top:161px;width:748.797px;height:432.389px}
+.s-review__union{position:absolute;inset:0;width:100%;height:100%}
+.s-review__slides{position:absolute;left:170px;top:97px;width:560px;height:184px;display:grid}
+.s-review__slide{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden}
+.s-review__slide.is-active{visibility:visible}
+.s-review__quote{width:492px;font:italic 500 34px/44px var(--f-display);color:var(--ink)}
+.s-review__who{font:700 15px/20px var(--f-body);color:var(--ink)}
+.s-review__cta{position:absolute;left:170px;top:329px;display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;
+  background:#fff;color:var(--ink);font:800 16px/22px var(--f-body);
+  transition:transform .35s var(--ease-spring),background-color .25s,color .25s,box-shadow .35s}
+.s-review__cta:hover{background:var(--ink);color:#fff;transform:translateY(-3px);box-shadow:0 14px 26px -14px rgba(23,0,56,.6)}
+.s-review__cta:active{transform:scale(.96)}
+.s-review__cta:focus-visible{outline-color:#fff}
+
+/* Sticker · Parent approved (-10°) */
+.s-review__sticker{left:1202.9px;top:34.9px;width:150px;height:150px;animation:s-review-sway 3.6s ease-in-out infinite;transform-origin:50% 60%}
+.s-review__stamp{position:relative;width:150px;height:150px;transform:rotate(-10deg)}
+.s-review__stamp img{position:absolute;left:-7.17px;top:-28.21px;width:191.1px;height:194.74px;max-width:none;object-fit:contain}
+.s-review__stamp span{position:absolute;left:86.33px;top:63.69px;transform:translateX(-50%);font:400 14.489px/15.696px var(--f-anton);
+  text-transform:uppercase;text-align:center;white-space:nowrap;color:var(--ink)}
+@keyframes s-review-sway{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(5deg) scale(1.04)}}
+/* Signature: sticker slams down like a rubber stamp once the card is in view */
+.s-review.is-in .s-review__stamp{animation:s-review-stamp .9s cubic-bezier(.2,.9,.3,1.25) .55s backwards}
+@keyframes s-review-stamp{0%{opacity:0;transform:rotate(-40deg) scale(2.6)}55%{opacity:1;transform:rotate(-8deg) scale(.86)}75%{transform:rotate(-11deg) scale(1.06)}100%{transform:rotate(-10deg) scale(1)}}
+
+/* Review pager */
+.s-review__pager{left:680px;top:640px;display:flex;gap:8px;align-items:center}
+.s-review__pager>*{position:relative;display:block;width:14px;height:6px;border-radius:3px;background:var(--pink-200);overflow:hidden;
+  transition:width .45s var(--ease-out),background-color .3s}
+.s-review__pager>.is-active{width:36px;background:var(--pink-500)}
+.s-review__pager button{padding:0}
+.s-review__pager button:hover{background:var(--pink-300)}
+.s-review__pager.is-live>.is-active{background:var(--pink-300)}
+.s-review__pager.is-live>.is-active::after{content:"";position:absolute;inset:0;background:var(--pink-500);transform-origin:0 50%;animation:s-review-fill var(--dur,7s) linear forwards}
+@keyframes s-review-fill{from{transform:scaleX(0)}}
+
+@media (max-width:860px){
+  .s-review .stage{height:auto}
+  .s-review .stage__in{position:relative;width:auto;height:auto;transform:none;padding:56px 20px 40px;display:flex;flex-direction:column;align-items:center}
+  .s-review .stage__in>*{position:relative;left:auto;top:auto}
+  .s-review__photo{width:100%;max-width:560px;height:auto;aspect-ratio:743.593/477.389}
+  .s-review__card{width:100%;max-width:560px;height:auto;margin-top:16px;padding:40px 28px 36px;border-radius:32px;background:var(--pink-500)}
+  .s-review__union{display:none}
+  .s-review__slides{position:relative;left:auto;top:auto;width:auto;height:auto}
+  .s-review__slide{gap:20px}
+  .s-review__quote{width:auto;font-size:26px;line-height:34px}
+  .s-review__cta{position:relative;left:auto;top:auto;margin-top:28px}
+  .s-review .stage__in>.s-review__sticker{position:absolute;z-index:2;left:auto;right:6px;top:22px}
+  .s-review__stamp{transform:rotate(-10deg) scale(.62);transform-origin:100% 0}
+  .s-review.is-in .s-review__stamp{animation:none}
+  .s-review__pager{margin-top:24px}
+}

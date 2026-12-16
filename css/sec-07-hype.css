@@ -1,0 +1,98 @@
+/* 04 Worth the hype · best sellers rail (Figma 537:18358) */
+.s-hype{--s-hype-muted:#5c62a3;--s-hype-add:#d100aa;background:#fff;overflow:hidden}
+.s-hype__in{position:relative;max-width:1440px;margin-inline:auto;padding:96px 100px 0}
+.s-hype__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.s-hype__title h2{font:italic 900 60px/62px var(--f-display);color:var(--ink)}
+.s-hype__title p{margin-top:6px;font:400 18px/26px var(--f-body);color:var(--s-hype-muted)}
+.s-hype__nav{display:flex;align-items:center;gap:12px;flex:none}
+.s-hype__all{font:800 15px/20px var(--f-body);color:var(--purple-500);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;
+  transition:background-size .35s var(--ease-out)}
+.s-hype__all:hover{background-size:100% 2px}
+.s-hype__btn{position:relative;width:44px;height:44px;border-radius:14px;background:var(--pink-50);transition:transform .35s var(--ease-spring),background-color .25s}
+.s-hype__btn--next{background:var(--pink-500)}
+.s-hype__btn span{position:absolute;top:12px;left:12px;width:17.647px;height:20px;display:grid;place-items:center;transition:transform .35s var(--ease-spring)}
+.s-hype__btn--next span{left:14.35px}
+.s-hype__btn img{width:20px;height:17.647px;max-width:none;flex:none}
+.s-hype__btn--prev img{transform:rotate(-90deg)}
+.s-hype__btn--next img{transform:rotate(90deg)}
+.s-hype__btn:hover{transform:translateY(-2px) scale(1.06)}
+.s-hype__btn--prev:hover{background:var(--pink-100)}
+.s-hype__btn--prev:hover span{transform:translateX(-3px)}
+.s-hype__btn--next:hover span{transform:translateX(3px)}
+.s-hype__btn:active{transform:scale(.9)}
+
+/* Rail */
+.s-hype__rail{overflow-x:clip;overflow-y:visible;touch-action:pan-y;cursor:grab;user-select:none}
+.s-hype__rail.is-dragging{cursor:grabbing}
+.s-hype__track{--per:4;display:flex;gap:16px;will-change:transform}
+.s-hype__card{flex:0 0 calc((100% - (var(--per) - 1) * 16px) / var(--per));display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.s-hype__media{position:relative;width:100%;height:330px;border-radius:20px;overflow:hidden;background:#fff;transition:background-color .4s}
+.s-hype__card:hover .s-hype__media{background:var(--pink-50)}
+.s-hype__badge{position:absolute;z-index:2;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:var(--pink-500);
+  font:800 11px/15px var(--f-body);letter-spacing:.06em;color:#fff}
+.s-hype__badge--new{background:var(--purple-500)}
+.s-hype__tri{position:absolute;left:50%;top:50%;width:123.729px;height:112.943px;max-width:none;margin:-56.47px 0 0 -61.86px;
+  --t:translate(0,1.2px);transform:var(--t);transition:transform .7s var(--ease-spring)}
+.s-hype__tri--tilt{--t:translate(0,1.2px) rotate(1.66deg)}
+.s-hype__tri--down{--t:translate(.56px,-8.1px) rotate(180deg)}
+.s-hype__card:hover .s-hype__tri{transform:var(--t) rotate(-6deg) scale(1.06)}
+/* Signature: each triangle spins up behind its product as the card reveals */
+.s-hype__card.is-in .s-hype__tri{animation:s-hype-tri 1.1s var(--ease-spring) backwards;animation-delay:calc(var(--d, 0s) + .3s)}
+@keyframes s-hype-tri{from{transform:var(--t) rotate(-140deg) scale(0)}}
+.s-hype__float{position:absolute;left:50%;top:50%;width:170px;height:280px;margin:-140px 0 0 -85px;animation:sg-float 3.4s ease-in-out infinite}
+.s-hype__card:nth-child(2n) .s-hype__float{animation-delay:-1.2s}
+.s-hype__card:nth-child(3n) .s-hype__float{animation-delay:-2.1s}
+.s-hype__product{width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .6s var(--ease-spring)}
+.s-hype__card:hover .s-hype__product{transform:translateY(-8px) rotate(-5deg) scale(1.05)}
+.s-hype__card.is-bump .s-hype__product{animation:s-hype-bump .7s var(--ease-spring)}
+@keyframes s-hype-bump{0%{transform:none}35%{transform:translateY(-26px) rotate(8deg) scale(1.08)}70%{transform:translateY(4px) rotate(-3deg)}100%{transform:none}}
+
+.s-hype__name{font:800 16px/22px var(--f-body);color:var(--ink);white-space:nowrap}
+.s-hype__sub{width:100%;font:600 13px/18px var(--f-body);color:var(--s-hype-muted)}
+.s-hype__row{width:100%;display:flex;align-items:center;justify-content:space-between}
+.s-hype__price{font:800 22px/26px var(--f-display);color:var(--ink)}
+.s-hype__swatches{display:flex;gap:4px}
+.s-hype__swatches img{width:18px;height:15.882px;transition:transform .35s var(--ease-spring)}
+.s-hype__card:hover .s-hype__swatches li:nth-child(1) img{transform:translateY(-3px)}
+.s-hype__card:hover .s-hype__swatches li:nth-child(2) img{transform:translateY(-3px);transition-delay:.05s}
+.s-hype__card:hover .s-hype__swatches li:nth-child(3) img{transform:translateY(-3px);transition-delay:.1s}
+.s-hype__add{width:100%;padding:11px 28px;border-radius:999px;background:var(--pink-50);color:var(--s-hype-add);font:800 14px/19px var(--f-body);
+  transition:background-color .25s,color .25s,transform .35s var(--ease-spring)}
+.s-hype__add:hover{background:var(--pink-500);color:#fff;transform:translateY(-2px)}
+.s-hype__add:active{transform:scale(.96)}
+.s-hype__add.is-added{background:var(--ink);color:#fff;animation:s-hype-pop .5s var(--ease-spring)}
+@keyframes s-hype-pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:none}}
+
+/* Pixel sticker (SG V2/Pixel Icon Tile, -12°) */
+.s-hype__sticker{position:absolute;left:1305.95px;top:32.64px;width:64px;height:64px;animation:sg-float 3s ease-in-out infinite}
+.s-hype__tile{display:grid;place-items:center;width:64px;height:64px;border-radius:14.769px;background:var(--wave-50);transform:rotate(-12deg)}
+.s-hype__tile img{width:35.692px;height:35.692px;animation:sg-wiggle 2s ease-in-out infinite}
+
+/* Gloss shades row (Figma 609:22712): lilac pill bar, 36px under the cards, 72px to the section end */
+.s-hype__in{padding-bottom:72px}
+.s-hype__family{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;width:fit-content;max-width:100%;margin-top:36px;padding:18px 28px;border-radius:24px;background:var(--purple-50)}
+.s-hype__fam-h{font:italic 800 24px/1.2 var(--f-display);color:var(--ink);white-space:nowrap}
+.s-hype__shades{display:flex;flex-wrap:wrap;gap:12px 24px}
+.s-hype__shades li{display:flex;align-items:center;gap:10px;height:38px;padding:0 18px 0 16px;border-radius:999px;background:#fff;font:700 16px/22px var(--f-body);color:var(--ink);white-space:nowrap}
+.s-hype__shades img{width:12.2px;height:11.7px;margin-right:6px}
+.s-hype__fam-note{font:800 12px/16px var(--f-body);letter-spacing:.96px;text-transform:uppercase;color:var(--purple-500)}
+
+@media (max-width:1100px){
+  .s-hype__in{padding:80px 40px 64px}
+  .s-hype__track{--per:3}
+  .s-hype__sticker{left:auto;right:40px;top:20px}
+}
+@media (max-width:760px){
+  .s-hype__in{padding:64px 20px 56px}
+  .s-hype__family{padding:16px 18px}
+  .s-hype__head{flex-wrap:wrap;align-items:flex-start}
+  .s-hype__title h2{font-size:44px;line-height:48px}
+  .s-hype__title p{font-size:16px}
+  .s-hype__track{--per:2}
+  .s-hype__media{height:280px}
+  .s-hype__sticker{right:20px;top:14px}
+  .s-hype__tile{transform:rotate(-12deg) scale(.75)}
+}
+@media (max-width:480px){
+  .s-hype__track{--per:1.35}
+}

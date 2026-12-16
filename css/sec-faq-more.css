@@ -1,0 +1,10 @@
+/* FAQ page · extra groups under the landing FAQ */
+.faqm{background:var(--wave-50)}
+.faqm__in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;padding-top:88px;padding-bottom:96px}
+.faqm__h{font:italic 900 32px/38px var(--f-display);letter-spacing:-.4px;color:var(--ink)}
+.faqm__list{margin-top:6px;max-width:none}
+.faqm .s-faq__q-txt{font-size:20px;line-height:26px}
+.faqm .s-faq__icon,.faqm .s-faq__icon img{width:30px;height:26px}
+.faqm__more{grid-column:1/-1;font:600 17px/28px var(--f-body);color:var(--ink);text-align:center}
+.faqm__more a{color:var(--purple-500);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1100px){.faqm__in{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:64px;padding-bottom:72px}}

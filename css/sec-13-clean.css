@@ -1,0 +1,86 @@
+/* 06 · Why it’s clean — side by side (Figma 569:13614, table 586:13054) — 1440×748
+   Columns: School Gloss (260) | Ingredients (200, centred) | Typical gloss (240) */
+.s-clean{background:var(--wave-50);color:var(--ink);overflow-x:clip}
+.s-clean__in{max-width:var(--design-w);margin-inline:auto;padding:110px 92px 110px 100px;display:flex;align-items:center;gap:78px}
+.s-clean__copy{flex:none;width:470px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.s-clean__pill{background:var(--white);color:var(--purple-700);border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase}
+.s-clean__title{font:italic 800 52px/58px var(--f-display);letter-spacing:-.5px}
+.s-clean__lead{font:400 20px/32px var(--f-body)}
+.s-clean__btn{height:56px;letter-spacing:.2px}
+.s-clean__btn:hover{background:var(--purple-500);color:var(--white);border-color:var(--purple-500)}
+.s-clean__btn::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%)}
+.s-clean__note{background:var(--white);color:var(--purple-700);border-radius:12px;padding:8px 12px;font:600 14px/20px var(--f-body)}
+
+/* ---------- Table card ---------- */
+.s-clean__card{flex:none;width:700px;background:var(--white);border-radius:32px;overflow:hidden}
+.s-clean__table{width:100%;border-collapse:collapse;table-layout:fixed}
+.s-clean__c-us{width:260px}.s-clean__c-ing{width:200px}.s-clean__c-them{width:240px}
+.s-clean__table th,.s-clean__table td{padding:20px 24px;text-align:left;vertical-align:top;font:400 16px/26px var(--f-body)}
+
+/* Header: all three headings Alegreya ExtraBold 24/30, vertically centred */
+.s-clean__table thead th{padding:22px 24px;vertical-align:middle;font:800 24px/30px var(--f-display);letter-spacing:.2px;color:var(--ink)}
+.s-clean__table thead .s-clean__us{position:relative;z-index:0;color:var(--white);letter-spacing:0}
+.s-clean__us::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--purple-500);transform-origin:0 50%}
+.s-clean__us>span{display:block}
+.s-clean__table thead .s-clean__ing{text-align:center}
+
+/* Body rows */
+.s-clean__table tbody tr{border-top:1px solid var(--purple-100)}
+/* School Gloss column: light purple, green check + purple text */
+.s-clean__table tbody td:first-child{position:relative;z-index:0;color:var(--purple-700)}
+.s-clean__table tbody td:first-child::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--purple-50);transform-origin:50% 0;transition:background-color .3s}
+.s-clean__check{float:left;width:22px;height:22px;margin:2px 10px 0 0}
+.s-clean__table tbody td:first-child>span{display:block;overflow:hidden}
+/* Ingredients column: bold, centred both ways */
+.s-clean__table tbody th{font-weight:700;text-align:center;vertical-align:middle}
+/* Typical gloss column: 🤔 + text */
+.s-clean__emo{display:inline-block;line-height:1;vertical-align:-1px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transform-origin:50% 80%}
+.s-clean__count{font-variant-numeric:tabular-nums}
+
+/* Row hover: row tints, School Gloss cell deepens, check hops, 🤔 tilts its head */
+.s-clean__table tbody th,.s-clean__table tbody td:last-child{transition:background-color .3s}
+.s-clean__check,.s-clean__emo{transition:transform .45s var(--ease-spring)}
+@media (hover:hover){
+  .s-clean__table tbody tr:hover th,.s-clean__table tbody tr:hover td:last-child{background:var(--wave-50)}
+  .s-clean__table tbody tr:hover td:first-child::before{background:var(--purple-100)}
+  .s-clean__table tbody tr:hover .s-clean__check{transform:translateY(-3px) rotate(-8deg) scale(1.12)}
+  .s-clean__table tbody tr:hover .s-clean__emo{transform:rotate(-14deg) translateX(-1px)}
+}
+
+/* ---------- Entrance (card gets .is-in from the base reveal) ----------
+   1. School Gloss header fills left→right  2. rows land one by one while the School Gloss column fills down
+   3. each green check pops in with a spring  4. each 🤔 does one "hmm" head-tilt as its row lands */
+.s-clean tbody tr:nth-child(1){--r:0}.s-clean tbody tr:nth-child(2){--r:1}.s-clean tbody tr:nth-child(3){--r:2}
+.s-clean tbody tr:nth-child(4){--r:3}.s-clean tbody tr:nth-child(5){--r:4}.s-clean tbody tr:nth-child(6){--r:5}
+.s-clean tbody tr>:nth-child(1){--c:0}.s-clean tbody tr>:nth-child(2){--c:1}.s-clean tbody tr>:nth-child(3){--c:2}
+.js .s-clean__card:not(.is-in) .s-clean__us::before{transform:scaleX(0)}
+.js .s-clean__card:not(.is-in) .s-clean__us>span,.js .s-clean__card:not(.is-in) .s-clean__ing,.js .s-clean__card:not(.is-in) .s-clean__them{opacity:0;transform:translateY(14px)}
+.js .s-clean__card:not(.is-in) tbody tr>*{opacity:0;transform:translateX(28px)}
+.js .s-clean__card:not(.is-in) tbody td:first-child::before{transform:scaleY(0)}
+.js .s-clean__card:not(.is-in) .s-clean__check{transform:scale(0) rotate(-45deg)}
+.s-clean__card.is-in .s-clean__us::before{transition:transform .7s var(--ease-out) .25s}
+.s-clean__card.is-in .s-clean__us>span,.s-clean__card.is-in .s-clean__ing,.s-clean__card.is-in .s-clean__them{transition:opacity .5s .5s,transform .6s var(--ease-spring) .5s}
+.s-clean__card.is-in .s-clean__ing{transition-delay:.58s}.s-clean__card.is-in .s-clean__them{transition-delay:.66s}
+.s-clean__card.is-in tbody tr>*{transition:opacity .5s var(--ease-out),transform .7s var(--ease-spring),background-color .3s;
+  transition-delay:calc(.6s + var(--r) * .13s + var(--c) * .06s),calc(.6s + var(--r) * .13s + var(--c) * .06s),0s}
+.s-clean__card.is-in tbody td:first-child::before{transition:transform .45s var(--ease-out) calc(.6s + var(--r) * .13s),background-color .3s}
+.s-clean__card.is-in .s-clean__check{transition:transform .55s var(--ease-spring) calc(.85s + var(--r) * .13s)}
+.s-clean__card.is-in .s-clean__emo{animation:s-clean-hmm 1.1s ease-in-out calc(1.1s + var(--r) * .13s) 1 both}
+@keyframes s-clean-hmm{0%,100%{transform:none}30%{transform:rotate(-16deg)}55%{transform:rotate(-10deg)}75%{transform:rotate(-16deg)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .s-clean__in{flex-direction:column;align-items:stretch;padding:88px 40px;gap:48px}
+  .s-clean__copy{width:100%;max-width:700px;align-self:center}
+  .s-clean__card{width:100%;max-width:700px;align-self:center}
+}
+@media (max-width:640px){
+  .s-clean__in{padding:72px 20px;gap:40px}
+  .s-clean__title{font-size:40px;line-height:46px}
+  .s-clean__lead{font-size:18px;line-height:28px}
+  .s-clean__card{border-radius:24px}
+  .s-clean__c-us{width:37%}.s-clean__c-ing{width:29%}.s-clean__c-them{width:34%}
+  .s-clean__table th,.s-clean__table td{padding:14px 10px;font-size:14px;line-height:20px}
+  .s-clean__table thead th{padding:16px 10px;font-size:17px;line-height:22px}
+  .s-clean__check{width:18px;height:18px;margin:1px 6px 0 0}
+}

@@ -1,0 +1,40 @@
+/* 07 · Purpose — what we stand for (Figma 537:19831) — 1440×554 */
+.s-purpose{background:var(--white);color:var(--ink);overflow-x:clip}
+.s-purpose__in{max-width:var(--design-w);margin-inline:auto;padding:104px 100px;display:flex;flex-direction:column;align-items:center;gap:60px}
+.s-purpose__title{font:italic 900 64px/68px var(--f-display);text-align:center}
+.s-purpose__values{display:flex;justify-content:center;flex-wrap:wrap;gap:24px}
+.s-purpose__item{width:228px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.s-purpose__icon{display:block;width:72px;height:72px;margin-bottom:20px;cursor:default}
+.s-purpose__icon img{width:72px;height:72px;animation:s-purpose-bob 1.4s steps(1,end) infinite;animation-delay:calc(var(--i) * -.28s)}
+.s-purpose__name{font:800 20px/26px var(--f-body)}
+.s-purpose__body{font:400 16px/24px var(--f-body)}
+
+/* Entrance: items rise in sequence, icons "boot up" in 8-bit steps */
+.js .s-purpose__item[data-reveal]{--d:calc(var(--i) * .12s)}
+.s-purpose__item .s-purpose__icon{transform-origin:50% 100%}
+.js .s-purpose__item:not(.is-in) .s-purpose__icon{transform:scale(0)}
+.js .s-purpose__item.is-in .s-purpose__icon{animation:s-purpose-boot .5s steps(5,end) both;animation-delay:calc(var(--i) * .12s + .15s)}
+@keyframes s-purpose-boot{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* Idle: 2-frame sprite bob */
+@keyframes s-purpose-bob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+/* Hover: icon does a pixel jump-spin */
+@media (hover:hover){
+  .s-purpose__item:hover .s-purpose__icon img{animation:s-purpose-jump .6s steps(6,end) 1}
+}
+@keyframes s-purpose-jump{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-12deg)}70%{transform:translateY(-6px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+
+@media (max-width:1100px){
+  .s-purpose__in{padding:88px 40px;gap:48px}
+  .s-purpose__values{row-gap:40px}
+}
+@media (max-width:640px){
+  .s-purpose__in{padding:72px 20px;gap:40px}
+  .s-purpose__title{font-size:44px;line-height:48px}
+  .s-purpose__values{display:grid;grid-template-columns:1fr 1fr;gap:32px 16px}
+  .s-purpose__item{width:auto}
+  .s-purpose__item:last-child{grid-column:1 / -1;max-width:228px;justify-self:center}
+  .s-purpose__icon,.s-purpose__icon img{width:60px;height:60px}
+  .s-purpose__icon{margin-bottom:12px}
+  .s-purpose__name{font-size:18px;line-height:24px}
+  .s-purpose__body{font-size:15px;line-height:22px}
+}

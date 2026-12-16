@@ -1,0 +1,71 @@
+/* 05 Holiday gift edit + rail (Figma 537:18094) */
+.s-gift{--s-gift-violet:#853dda;--s-gift-ship:#fff;position:relative;background:#fff;overflow:hidden;touch-action:pan-y}
+.s-gift__viewport{display:grid;max-width:1440px;margin-inline:auto;cursor:grab}
+.s-gift__viewport.is-dragging{cursor:grabbing}
+.s-gift__slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;height:640px;visibility:hidden;opacity:0;transition:opacity .45s var(--ease-out),visibility 0s .45s}
+.s-gift__slide.is-active{visibility:visible;opacity:1;transition:opacity .45s var(--ease-out),visibility 0s}
+
+/* Left · content */
+.s-gift__left{position:relative;overflow:hidden;background:var(--pink-300);display:flex;align-items:center;justify-content:center}
+.s-gift__copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.s-gift__eyebrow{font:900 22px/30px var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.s-gift__title{margin-top:14px;font:italic 900 104px/98px var(--f-display);max-width:560px}
+.s-gift__price{display:block;color:var(--s-gift-violet)}
+.s-gift__body{margin-top:30px;width:284px;font:400 18px/28px var(--f-body)}
+.s-gift__deal{margin-top:14px;font:400 18px/28px var(--f-body)}
+.s-gift__deal b{font-weight:900}
+.s-gift__title + .s-gift__deal{margin-top:30px}
+.s-gift__ship{margin-top:34px;padding:7px 14px;border-radius:999px;background:var(--s-gift-ship);font:800 13px/18px var(--f-body)}
+.s-gift__cta.btn{margin-top:24px;height:63px;padding:0 44px;font:900 17px/23px var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.s-gift__cta.btn:hover{box-shadow:0 14px 28px -12px rgba(23,0,56,.55)}
+
+/* Decorative rounded triangles (35% #F6DBFF, rotated 161.24°) */
+.s-gift__tri{position:absolute;width:205.274px;height:186.709px;max-width:none;pointer-events:none;transform:rotate(161.24deg)}
+.s-gift__tri--a{left:624.5px;top:31px;animation:s-gift-bob 6s ease-in-out infinite}
+.s-gift__tri--b{left:-116.7px;top:505.5px;animation:s-gift-bob 7s ease-in-out -2s infinite}
+@keyframes s-gift-bob{0%,100%{transform:rotate(161.24deg) translateY(0)}50%{transform:rotate(167deg) translateY(14px)}}
+
+/* Right · products photo */
+.s-gift__right{position:relative;overflow:hidden;background:var(--wave-50)}
+.s-gift__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%;will-change:transform}
+
+/* Arrows (SG V2/Triangle, white, drop shadow) */
+.s-gift__arrow{position:absolute;top:278px;width:84px;height:84px;z-index:3;transition:transform .45s var(--ease-spring)}
+.s-gift__arrow--prev{left:max(14px, calc(50% - 706px))}
+.s-gift__arrow--next{right:max(14px, calc(50% - 706px))}
+.s-gift__arrow-tri{position:absolute;left:0;top:4.94px;width:84px;height:74.118px;transition:transform .45s var(--ease-spring)}
+.s-gift__arrow--prev .s-gift__arrow-tri{transform:rotate(-90deg)}
+.s-gift__arrow--next .s-gift__arrow-tri{transform:rotate(90deg)}
+.s-gift__arrow-tri img{position:absolute;left:-13.38px;top:-2.476px;width:110.759px;height:104.59px;max-width:none}
+.s-gift__arrow-chev{position:absolute;top:30px;width:24px;height:24px;transition:transform .35s var(--ease-spring)}
+.s-gift__arrow--prev .s-gift__arrow-chev{left:34px}
+.s-gift__arrow--next .s-gift__arrow-chev{left:26px}
+.s-gift__arrow:hover{transform:scale(1.1)}
+.s-gift__arrow--prev:hover .s-gift__arrow-chev{transform:translateX(-4px)}
+.s-gift__arrow--next:hover .s-gift__arrow-chev{transform:translateX(4px)}
+.s-gift__arrow--prev:hover .s-gift__arrow-tri{transform:rotate(-96deg)}
+.s-gift__arrow--next:hover .s-gift__arrow-tri{transform:rotate(96deg)}
+.s-gift__arrow:active{transform:scale(.92)}
+.s-gift__arrow:focus-visible{outline-offset:-6px}
+
+@media (max-width:1100px){
+  .s-gift__title{font-size:84px;line-height:82px}
+  .s-gift__arrow--prev{left:calc(50% + 14px)}
+}
+@media (max-width:860px){
+  .s-gift__slide{grid-template-columns:1fr;height:auto}
+  .s-gift__left{padding:64px 24px 56px}
+  .s-gift__right{aspect-ratio:4/3.4}
+  .s-gift__title{font-size:64px;line-height:64px}
+  .s-gift__eyebrow{font-size:18px}
+  .s-gift__ship{max-width:100%}
+  .s-gift__tri--a{left:auto;right:-90px;top:-20px}
+  .s-gift__arrow{top:auto;bottom:16px;transform:scale(.8)}
+  .s-gift__arrow:hover{transform:scale(.88)}
+  .s-gift__arrow--prev{left:8px}
+  .s-gift__arrow--next{right:8px}
+}
+@media (max-width:420px){
+  .s-gift__title{font-size:54px;line-height:56px}
+  .s-gift__ship{font-size:12px}
+}

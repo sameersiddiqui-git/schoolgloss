@@ -1,0 +1,103 @@
+/* 08 · See it, size it (reels) — Figma 569:13341 (1440 × 1229) */
+.s-reels{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f4f5ff 100%);isolation:isolate}
+.s-reels__deco{position:absolute;inset:0;max-width:var(--design-w);margin-inline:auto;pointer-events:none;z-index:-1}
+.s-reels__tri{position:absolute}
+.s-reels__tri img{width:100%;height:100%}
+.s-reels__tri--pink{left:-289.59px;top:790.58px;width:559.59px;height:493.76px}
+.s-reels__tri--violet{right:-388.01px;top:377.54px;width:742.01px;height:654.72px}
+.s-reels__tri--violet img{transform:rotate(180deg)}
+
+.s-reels__inner{display:flex;flex-direction:column;align-items:center;padding-top:90.38px;padding-bottom:126px}
+.s-reels__head{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:900px;text-align:center}
+.s-reels__pill{border-radius:999px;padding:7px 14px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.s-reels__pill--pink{background:var(--pink-100);color:var(--pink-700)}
+.s-reels__pill--white{background:#fff;color:var(--purple-700);margin-top:56.9px}
+.s-reels__title{font:italic 900 72px/76px var(--f-display);letter-spacing:-1px;color:var(--ink)}
+
+.s-reels__label{display:flex;align-items:center;gap:16px;margin-top:60px;height:104px}
+.s-reels__label-txt{font:400 96px/104px var(--f-anton);text-transform:uppercase;color:var(--purple-500)}
+.s-reels__label-tile{width:83.2px;height:83.2px;margin:5.4px;border-radius:19.2px;background:var(--purple-500);display:grid;place-items:center;
+  transform:rotate(8deg);animation:s-reels-tile 2.6s ease-in-out infinite}
+.s-reels__label-tile img{width:46.4px;height:46.4px;transform:translate(.4px,.4px)}
+@keyframes s-reels-tile{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(-4deg) scale(1.08)}}
+
+/* Reel deck: 671.74 × 474.5 composition, sized in --u so it scales down as one piece */
+.s-reels__deck{container-type:inline-size;width:min(671.74px,100%);margin-top:91px}
+.s-reels__deck-in{--u:calc(100cqw / 671.74);position:relative;height:calc(474.5 * var(--u));margin:0;padding:0;list-style:none}
+.s-reels__slot{position:absolute;left:0;top:0}
+/* slots are centred on the Figma bounding-box centres; cards rotate around their centre */
+.s-reels__slot--1{--cx:144.87;--cy:259;--w:230;--h:400;--r:-9deg}
+.s-reels__slot--3{--cx:526.87;--cy:259;--w:230;--h:400;--r:9deg}
+.s-reels__slot--2{--cx:334.87;--cy:235;--w:270;--h:470;--r:0deg;z-index:2}
+.s-reels__slot{left:calc((var(--cx) - var(--w) / 2) * var(--u));top:calc((var(--cy) - var(--h) / 2) * var(--u));
+  width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
+
+.s-reels__card{--lift:0px;position:relative;display:block;width:100%;height:100%;padding:0;cursor:pointer;
+  border:calc(7 * var(--u)) solid #fff;border-radius:calc(34 * var(--u));overflow:hidden;background:var(--ink);
+  filter:drop-shadow(0 18px 18px rgba(23,0,56,.22));transform:translateY(var(--lift)) rotate(var(--r));
+  transition:transform .55s var(--ease-spring),filter .4s}
+.s-reels__card:hover,.s-reels__card:focus-visible{--lift:-14px;transform:translateY(var(--lift)) rotate(calc(var(--r) * .35)) scale(1.035);filter:drop-shadow(0 28px 26px rgba(23,0,56,.3))}
+.s-reels__card:active{transform:translateY(-6px) rotate(calc(var(--r) * .35)) scale(.98)}
+.s-reels__card:focus-visible{outline:3px solid var(--pink-500);outline-offset:4px}
+.s-reels__poster{position:absolute;left:calc(-7 * var(--u));top:calc(-7 * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));
+  max-width:none;object-fit:cover;transition:transform .9s var(--ease-out)}
+.s-reels__card:hover .s-reels__poster{transform:scale(1.06)}
+.s-reels__fade{position:absolute;left:calc(-7 * var(--u));width:calc(var(--w) * var(--u));height:calc(170 * var(--u));top:calc((var(--h) - 177) * var(--u));
+  background:linear-gradient(180deg,rgba(23,0,56,0),rgba(23,0,56,.85))}
+.s-reels__step{position:absolute;display:flex;align-items:center;gap:calc(8 * var(--u));white-space:nowrap;top:calc((var(--h) - 87) * var(--u))}
+.s-reels__step b{font:400 calc(54 * var(--u))/calc(58 * var(--u)) var(--f-anton);color:var(--pink-500);text-transform:uppercase}
+.s-reels__step i{font:700 calc(22 * var(--u))/calc(26 * var(--u)) var(--f-display);font-style:normal;color:#fff}
+.s-reels__tile{position:absolute;top:calc(11 * var(--u));width:calc(52 * var(--u));height:calc(52 * var(--u));border-radius:calc(12 * var(--u));
+  background:#fff;display:grid;place-items:center;transition:transform .5s var(--ease-spring)}
+.s-reels__tile img{width:calc(29 * var(--u));height:calc(29 * var(--u))}
+.s-reels__card:hover .s-reels__tile{transform:rotate(-10deg) scale(1.1)}
+.s-reels__slot--1 .s-reels__step{left:calc(9 * var(--u))}
+.s-reels__slot--1 .s-reels__tile{left:calc(9 * var(--u))}
+.s-reels__slot--3 .s-reels__step{left:calc(105 * var(--u))}
+.s-reels__slot--3 .s-reels__tile{left:calc(153 * var(--u))}
+.s-reels__slot--2 .s-reels__step{left:calc(13 * var(--u))}
+.s-reels__slot--2 .s-reels__tile{left:calc(191 * var(--u))}
+.s-reels__play{position:absolute;left:calc(83.8 * var(--u));top:calc(153.8 * var(--u));width:calc(88.4 * var(--u));height:calc(88.4 * var(--u));
+  border-radius:calc(20.4 * var(--u));background:#fff;display:grid;place-items:center;animation:s-reels-pulse 1.6s ease-in-out infinite}
+.s-reels__play img{width:calc(49.3 * var(--u));height:calc(49.3 * var(--u));transform:translate(-.2px,-.2px)}
+.s-reels__play::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #fff;animation:s-reels-ring 1.6s var(--ease-out) infinite}
+@keyframes s-reels-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes s-reels-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.s-reels__card:hover .s-reels__play{animation-duration:.8s}
+
+/* Lightbox (native <dialog>) */
+.s-reels__box{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%;overflow:visible}
+.s-reels__box::backdrop{background:rgba(23,0,56,.78);backdrop-filter:blur(4px)}
+.s-reels__box[open]{animation:s-reels-in .5s var(--ease-spring)}
+.s-reels__box[open]::backdrop{animation:s-reels-fade .35s ease}
+@keyframes s-reels-in{from{opacity:0;transform:translateY(40px) scale(.9) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes s-reels-fade{from{opacity:0}}
+.s-reels__box-fig{position:relative;border:7px solid #fff;border-radius:34px;overflow:hidden;background:var(--ink);aspect-ratio:270/470;max-height:86vh;margin-inline:auto}
+.s-reels__box-img{width:100%;height:100%;object-fit:cover}
+.s-reels__box-cap{position:absolute;inset:auto 0 0 0;padding:90px 20px 20px;background:linear-gradient(180deg,rgba(23,0,56,0),rgba(23,0,56,.85));
+  color:#fff;display:flex;flex-direction:column;gap:4px;font:400 40px/1 var(--f-anton);text-transform:uppercase}
+.s-reels__box-cap small{font:800 13px/16px var(--f-body);letter-spacing:1.5px}
+.s-reels__box-close{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:14px;background:var(--pink-500);color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 24px -10px rgba(255,0,207,.7);transition:transform .35s var(--ease-spring)}
+.s-reels__box-close:hover{transform:rotate(90deg) scale(1.08)}
+
+@media (max-width:1100px){
+  .s-reels__tri--pink{width:380px;height:335px;left:-200px;top:auto;bottom:-120px}
+  .s-reels__tri--violet{width:480px;height:424px;right:-260px}
+}
+@media (max-width:900px){
+  .s-reels__title{font-size:52px;line-height:56px}
+  .s-reels__label-txt{font-size:72px;line-height:80px}
+  .s-reels__label{height:auto;margin-top:40px}
+  .s-reels__deck{margin-top:56px}
+  .s-reels__inner{padding-top:72px;padding-bottom:88px}
+}
+@media (max-width:640px){
+  .s-reels__title{font-size:38px;line-height:42px}
+  .s-reels__pill{white-space:normal;text-align:center}
+  .s-reels__label-txt{font-size:56px;line-height:64px}
+  .s-reels__label-tile{width:60px;height:60px;border-radius:14px}
+  .s-reels__label-tile img{width:34px;height:34px}
+  .s-reels__tri--pink{width:240px;height:212px;left:-120px;bottom:-60px}
+  .s-reels__tri--violet{width:300px;height:265px;right:-170px;top:300px}
+}

@@ -1,0 +1,65 @@
+/* Footer V3 — Sticker pile — Figma 568:12095 (1440 × 820, ink) */
+.s-foot{--fg:100px;position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.s-foot__top,.s-foot__bar{width:100%;max-width:var(--design-w);margin-inline:auto;padding-inline:var(--fg)}
+.s-foot__top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:48px;padding-top:92px;height:400px}
+.s-foot__brand{max-width:100%}
+.s-foot__logo{display:block;width:230px;height:125px;transition:transform .5s var(--ease-spring)}
+.s-foot__logo img{width:100%;height:100%;object-fit:cover}
+.s-foot__logo:hover{transform:rotate(-3deg) scale(1.04)}
+.s-foot__about{margin-top:27px;width:400px;max-width:100%;font:400 17px/26px var(--f-body)}
+
+.s-foot__nav{display:flex;gap:64px;margin-top:12px}
+.s-foot__col{display:flex;flex-direction:column}
+.s-foot__h{font:900 12px/16px var(--f-body);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:28px}
+.s-foot__col ul{display:flex;flex-direction:column;gap:12px}
+.s-foot__col a,.s-foot__legal a{position:relative;display:inline-block;transition:color .25s,transform .35s var(--ease-spring)}
+.s-foot__col a{font:700 16px/22px var(--f-body);white-space:nowrap}
+.s-foot__col a::after,.s-foot__legal a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--pink-500);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease-out)}
+.s-foot__col a:hover,.s-foot__col a:focus-visible{color:var(--pink-300);transform:translateX(4px)}
+.s-foot__col a:hover::after,.s-foot__legal a:hover::after,.s-foot__col a:focus-visible::after{transform:scaleX(1)}
+
+.s-foot__bar{position:relative;z-index:3;display:flex;align-items:center;gap:37px;padding-top:21px;height:40px}
+.s-foot__bar::before{content:"";position:absolute;left:var(--fg);right:var(--fg);top:0;height:1px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--line,1))}
+.s-foot__copy{font:700 13px/18px var(--f-body);margin-right:auto}
+.s-foot__legal{font:700 13px/18px var(--f-body)}
+.s-foot__legal a:hover{color:var(--pink-300)}
+.s-foot__totop{display:inline-flex;align-items:center;gap:8px;font:900 12px/16px var(--f-body);letter-spacing:.96px;text-transform:uppercase;white-space:nowrap}
+.s-foot__totop img{width:8.94px;height:8.11px;margin:1.9px 1.53px 0;transition:transform .45s var(--ease-spring)}
+.s-foot__totop:hover{color:var(--pink-300)}
+.s-foot__totop:hover img{transform:translateY(-5px) scale(1.25)}
+
+/* Sticker pile (1440 × 420 stage, items placed with Figma's own transform: origin = rotated top-left corner) */
+.s-foot__pile-wrap{position:relative;z-index:1;margin-top:-40px}
+.s-foot__drop{position:absolute;width:0;height:0}
+.s-foot__shape{position:absolute;left:0;top:0;transform-origin:0 0}
+.s-foot__wig{width:100%;height:100%;transition:transform .5s var(--ease-spring)}
+.s-foot__img{width:100%;height:100%;max-width:none}
+.s-foot__tile{display:grid;place-items:center;width:100%;height:100%;background:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.s-foot__tile img{max-width:none}
+.s-foot__pile .stage__in{pointer-events:none}
+.s-foot__drop--tile .s-foot__shape,.s-foot__drop--splash .s-foot__shape,.s-foot__drop--pencil .s-foot__shape,.s-foot__drop--tri .s-foot__shape{pointer-events:auto}
+.s-foot__drop--tile .s-foot__wig:hover{animation:s-foot-wiggle .7s ease-in-out}
+.s-foot__drop--splash .s-foot__wig:hover{transform:scale(1.1) rotate(10deg)}
+.s-foot__drop--tri .s-foot__wig:hover{transform:translateY(-10px)}
+.s-foot__drop--pencil .s-foot__wig:hover{transform:translateX(-14px) rotate(-3deg)}
+@keyframes s-foot-wiggle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(11deg) scale(1.08)}60%{transform:rotate(-7deg) scale(1.05)}80%{transform:rotate(4deg)}}
+
+@media (max-width:1240px){
+  .s-foot{--fg:var(--gutter)}
+  .s-foot__nav{gap:40px}
+}
+@media (max-width:1100px){
+  .s-foot__top{flex-direction:column;height:auto;padding-top:72px;padding-bottom:56px;gap:40px}
+  .s-foot__nav{margin-top:0;flex-wrap:wrap;row-gap:32px}
+  .s-foot__pile-wrap{margin-top:-10px}
+}
+@media (max-width:760px){
+  .s-foot__bar{flex-wrap:wrap;height:auto;row-gap:10px;column-gap:24px;padding-top:20px;padding-bottom:16px}
+  .s-foot__copy{flex-basis:100%}
+  .s-foot__pile-wrap{margin-top:0;width:170%;margin-left:-35%}
+}
+@media (max-width:640px){
+  .s-foot__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .s-foot__col a{white-space:normal}
+}

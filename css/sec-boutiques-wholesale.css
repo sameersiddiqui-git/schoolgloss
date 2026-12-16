@@ -1,0 +1,14 @@
+/* Boutiques · wholesale enquiry */
+.bq-ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:start}
+.bq-ws__copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.bq-ws__h{font:italic 900 56px/62px var(--f-display);letter-spacing:-1px;color:var(--ink)}
+.bq-ws__p{max-width:520px;font:400 18px/28px var(--f-body);color:var(--ink)}
+.bq-ws__list{display:grid;gap:12px}
+.bq-ws__list li{display:flex;align-items:center;gap:14px;font:700 16px/24px var(--f-body);color:var(--ink)}
+.bq-ws__list .tile-ico{width:48px;height:48px;border-radius:12px;flex:none}
+.bq-ws__list .tile-ico img{width:28px;height:28px}
+.bq-ws__card{padding:32px}
+.bq-ws__row{gap:16px}
+.bq-ws__card .btn{justify-self:start}
+@media (max-width:1100px){.bq-ws{grid-template-columns:minmax(0,1fr)}.bq-ws__h{font-size:44px;line-height:50px}}
+@media (max-width:760px){.bq-ws__card{padding:22px}.bq-ws__h{font-size:38px;line-height:44px}}

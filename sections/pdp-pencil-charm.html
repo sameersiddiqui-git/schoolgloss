@@ -1,0 +1,45 @@
+<!-- PDP · Pencil Charm — product detail top (gallery + buy box), built from landing 02b (Figma 609:22512) — uses: pdp -->
+<section class="pdp" aria-labelledby="pdp-title">
+  <div class="pdp__in">
+    <nav class="crumbs pdp__crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">Pencil Charm</span></nav>
+    <div class="pdp__gallery" data-reveal>
+      <div class="pdp__stage">
+        <svg class="pdp__ring" viewBox="0 0 392 552" preserveAspectRatio="none" aria-hidden="true"><rect x=".75" y=".75" width="390.5" height="550.5" rx="63.25" ry="63.25" vector-effect="non-scaling-stroke"/></svg>
+        <div class="pdp__card" data-pdp-card>
+          <div class="pdp__wave" aria-hidden="true"><img src="assets/04-pencil/wave.webp" alt="" width="540" height="1362"></div>
+          <img class="pdp__img pdp__img--charm is-active" data-i="0" src="assets/04-pencil/prod-charm.webp" width="480" height="564" alt="The Pencil Charm: a yellow pencil-shaped clip-on case holding lip gloss pencils">
+          <img class="pdp__img pdp__img--photo" data-i="1" src="assets/15b-sizeit/backpack.webp" width="720" height="900" alt="A lilac backpack with the Pencil Charm clipped to the zip" loading="lazy">
+          <img class="pdp__img pdp__img--photo" data-i="2" src="assets/08-category/cat-charms.webp" width="720" height="900" alt="The Pencil Charm on a backpack at school" loading="lazy">
+        </div>
+      </div>
+        <div class="pdp__thumbs" role="group" aria-label="Product photos">
+          <button type="button" class="pdp__thumb pdp__thumb--charm" data-show="0" aria-pressed="true" aria-label="Show photo 1"><img src="assets/04-pencil/prod-charm.webp" width="480" height="564" alt="" loading="lazy"></button>
+          <button type="button" class="pdp__thumb pdp__thumb--photo" data-show="1" aria-pressed="false" aria-label="Show photo 2"><img src="assets/15b-sizeit/backpack.webp" width="720" height="900" alt="" loading="lazy"></button>
+          <button type="button" class="pdp__thumb pdp__thumb--photo" data-show="2" aria-pressed="false" aria-label="Show photo 3"><img src="assets/08-category/cat-charms.webp" width="720" height="900" alt="" loading="lazy"></button>
+        </div>
+    </div>
+    <div class="pdp__info" data-buy>
+      <p class="pill pill--pink" data-reveal>Every pencil needs a case</p>
+      <h1 class="pdp__title" id="pdp-title" data-reveal style="--d:.05s">Pencil Charm</h1>
+      <p class="pdp__sub" data-reveal style="--d:.08s">Clip-on holder</p>
+      <p class="pdp__price" data-reveal style="--d:.1s">$5.49</p>
+      <p class="pdp__body" data-reveal style="--d:.12s">A clip-on case shaped like a pencil. It hangs from a backpack zip, so the gloss goes wherever she goes. Swipe it on in class, then tuck it in the Charm.</p>
+      <dl class="pdp__specs" data-reveal style="--d:.14s">
+          <div class="pdp__spec"><dt>Type</dt><dd>Clip-on</dd></div>
+          <div class="pdp__spec"><dt>Holds</dt><dd>The Pencil</dd></div>
+          <div class="pdp__spec"><dt>Clips to</dt><dd>A backpack zip</dd></div>
+          <div class="pdp__spec"><dt>Shape</dt><dd>Pencil</dd></div>
+      </dl>
+      <p class="pdp__free" data-reveal style="--d:.16s">Pairs with every School Gloss pencil</p>
+      <div class="pdp__buy" data-reveal style="--d:.18s">
+        <div class="pdp__qty" role="group" aria-label="Quantity" data-stepper>
+          <button type="button" data-step="-1" aria-label="Decrease quantity"><img src="assets/04-pencil/minus.svg" alt="" width="16" height="16"></button>
+          <output data-qty aria-live="polite">1</output>
+          <button type="button" data-step="1" aria-label="Increase quantity"><img src="assets/04-pencil/plus.svg" alt="" width="16" height="16"></button>
+        </div>
+        <button type="button" class="btn btn--pink pdp__add" data-add="pencil-charm" data-price="5.49"><span data-add-label>Add to bag — $5.49</span></button>
+      </div>
+      <p class="pdp__extra" data-reveal style="--d:.2s"><img src="assets/12-box/ic-gift-sm.svg" alt="" width="20" height="20">Gloss sold separately · client to confirm</p>
+    </div>
+  </div>
+</section>

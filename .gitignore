@@ -1,0 +1,10 @@
+# local working files (Figma reference renders, raw downloads, screenshots, temp Chrome profiles)
+_ref/
+_dl/
+_shots/
+_tools/_m.html
+_tools/sgshot-*/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

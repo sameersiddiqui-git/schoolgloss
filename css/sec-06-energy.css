@@ -1,0 +1,28 @@
+/* Energy strip · crossing bands (Figma 537:18315) — two tilted marquee bands crossing at (720, 267) */
+.s-energy{position:relative;height:546px;overflow:hidden;background:#fff;--band-w:4200px}
+.s-energy__band{position:absolute;left:50%;top:267.4px;width:var(--band-w);height:88px;margin:-44px 0 0 calc(var(--band-w) / -2);
+  display:flex;align-items:center;overflow:hidden;will-change:transform}
+.s-energy__band--purple{background:var(--purple-500);transform:rotate(-5deg)}
+.s-energy__band--pink{background:var(--pink-500);transform:rotate(5deg)}
+.s-energy__track{display:flex;flex:none;will-change:transform}
+.s-energy__group{display:flex;flex:none;align-items:center;gap:28px;padding-right:28px}
+.s-energy__word{font:400 52px/60px var(--f-anton);letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.s-energy__tile{flex:none;width:48px;height:48px;border-radius:11.077px;background:#fff;display:grid;place-items:center;
+  transition:transform .4s var(--ease-spring)}
+.s-energy__tile img{width:26.769px;height:26.769px;animation:sg-wiggle 2.4s ease-in-out infinite}
+.s-energy__group>.s-energy__tile:nth-child(4) img{animation-delay:-.6s}
+.s-energy__group>.s-energy__tile:nth-child(6) img{animation-delay:-1.2s}
+.s-energy__group>.s-energy__tile:nth-child(8) img{animation-delay:-1.8s}
+.s-energy__band:hover .s-energy__tile{transform:scale(1.12) rotate(-6deg)}
+@media (max-width:900px){
+  .s-energy{height:400px}
+  .s-energy__band{top:200px}
+}
+@media (max-width:640px){
+  .s-energy{height:300px}
+  .s-energy__band{top:150px;height:64px;margin-top:-32px}
+  .s-energy__word{font-size:36px;line-height:44px}
+  .s-energy__group{gap:20px;padding-right:20px}
+  .s-energy__tile{width:36px;height:36px;border-radius:8.3px}
+  .s-energy__tile img{width:20px;height:20px}
+}

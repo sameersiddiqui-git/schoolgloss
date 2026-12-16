@@ -1,0 +1,36 @@
+<!-- 12 · Join the class + wholesale — Figma 555:23234 -->
+<section class="s-join" id="join" aria-label="Join the class and wholesale">
+  <div class="wrap s-join__inner">
+    <div class="s-join__card s-join__card--join" data-reveal="left">
+      <span class="s-join__wave" aria-hidden="true"></span>
+      <h2 class="s-join__title" data-split>Join the class.</h2>
+      <p class="s-join__lead">New flavours, restocks and market dates first. No spam, just gloss.</p>
+      <form class="s-join__form" data-join-form novalidate>
+        <label class="sr-only" for="s-join-email">Your email address</label>
+        <input class="s-join__input" id="s-join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required aria-describedby="s-join-msg">
+        <button class="btn btn--pink s-join__btn" type="submit">Sign up</button>
+      </form>
+      <p class="s-join__msg" id="s-join-msg" role="status" aria-live="polite"></p>
+      <p class="s-join__note">Find us at markets and boutiques around Atlanta · list from Smriti</p>
+    </div>
+
+    <div class="s-join__card s-join__card--shop" data-reveal="right" style="--d:.1s">
+      <p class="s-join__eyebrow">For shops</p>
+      <h2 class="s-join__title s-join__title--ink" data-split>Own a boutique? Stock School Gloss.</h2>
+      <p class="s-join__body">We stay off Amazon so local shops can carry us. Ask about wholesale and counter displays.</p>
+      <div class="s-join__ws" data-ws>
+        <button class="btn btn--outline s-join__btn s-join__ws-open" type="button" aria-expanded="false" aria-controls="s-join-ws-form">Ask about wholesale</button>
+        <form class="s-join__form s-join__form--ws" id="s-join-ws-form" data-ws-form novalidate hidden>
+          <label class="sr-only" for="s-join-ws-email">Your shop email</label>
+          <input class="s-join__input" id="s-join-ws-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your shop email" required aria-describedby="s-join-ws-msg">
+          <button class="btn btn--purple s-join__btn" type="submit">Send</button>
+        </form>
+        <p class="s-join__msg s-join__msg--ink" id="s-join-ws-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="s-join__splash" aria-hidden="true" data-join-splash>
+      <img src="assets/17-join/splash.webp" width="480" height="489" alt="">
+    </div>
+  </div>
+</section>

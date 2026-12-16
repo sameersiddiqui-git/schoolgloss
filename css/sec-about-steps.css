@@ -1,0 +1,23 @@
+/* A3 · How it started (Figma 609:23270): Wave Blue/50, 110/100/120 padding, 5 equal columns, 24px gap */
+.a-steps{background:var(--wave-50);padding:110px 100px 120px;display:flex;flex-direction:column;align-items:center;gap:56px}
+.a-steps__head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.a-steps__title{font:italic 900 64px/70px var(--f-display);letter-spacing:-1px;color:var(--ink)}
+.a-steps__list{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;width:100%;max-width:1240px}
+.a-steps__list::before{content:"";position:absolute;left:30px;right:30px;top:36px;height:4px;border-radius:2px;background:var(--purple-50)}
+.a-steps__step{position:relative;display:flex;flex-direction:column;gap:14px;scroll-margin-top:120px}
+.a-steps__marker{position:relative;width:76px;height:67px}
+.a-steps__marker img{position:absolute;left:20.1%;right:20.1%;top:14.78%;bottom:25%;width:59.8%;height:60.22%;max-width:none}
+.a-steps__marker b{position:absolute;inset:0;display:grid;place-items:center;padding-top:6px;font:400 24px/28px var(--f-anton);color:#fff}
+.a-steps__step h3{font:italic 800 28px/32px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
+.a-steps__step p{font:400 16px/26px var(--f-body);color:var(--ink)}
+@media (max-width:1100px){
+  .a-steps{padding:88px 40px 96px}
+  .a-steps__title{font-size:52px;line-height:58px;white-space:normal}
+  .a-steps__list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+  .a-steps__list::before{display:none}
+}
+@media (max-width:640px){
+  .a-steps{padding:64px 20px 72px;gap:40px}
+  .a-steps__title{font-size:40px;line-height:46px}
+  .a-steps__list{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,24 @@
+/* Contact · side cards + form */
+.ct__grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:start}
+.ct__side{display:grid;gap:20px}
+.ct__profile{display:flex;align-items:center;gap:14px;padding:20px 24px}
+.ct__profile b{display:block;font:800 17px/22px var(--f-body);color:var(--ink)}
+.ct__profile small{font:500 14px/20px var(--f-body);color:var(--ink);opacity:.8}
+.ct__avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;flex:none}
+.ct__ways{display:grid;gap:16px}
+.ct__ways .card{display:flex;align-items:center;gap:18px;padding:20px 24px}
+.ct__ways .card>*+*{margin-top:0}
+.ct__ways h3{font-size:22px;line-height:26px}
+.ct__ways a{color:var(--purple-500);font-weight:800;word-break:break-all}
+.ct__ways a:hover{text-decoration:underline}
+.ct__bulk{scroll-margin-top:110px}
+.ct__bulk .tile-ico img{width:28px;height:28px}
+.ct__bulk:target,.ct__bulk.is-target{outline:3px solid var(--purple-500);outline-offset:4px}
+.ct__bulk-btn{margin-top:16px!important;height:48px}
+.ct__form{padding:36px}
+.ct__h{font:italic 900 40px/46px var(--f-display);letter-spacing:-.6px;color:var(--ink);margin-bottom:20px}
+.ct__row{gap:16px}
+.ct__form .btn{justify-self:start}
+.ct__note{margin-top:16px!important}
+@media (max-width:1000px){.ct__grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ct__form{padding:22px}.ct__h{font-size:32px;line-height:38px}}

@@ -1,0 +1,19 @@
+/* Shop · all products grid (cards from css/sec-07-hype.css, laid out by .s-hype__track--grid in site.css) */
+.shop-grid{--s-hype-muted:#5c62a3;--s-hype-add:#d100aa;background:#fff}
+.shop-grid .sec{padding-top:72px}
+.shop-grid__anchor{position:relative;top:-110px;display:block}
+.shop-grid__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:32px}
+.shop-grid__title{font:italic 900 56px/62px var(--f-display);letter-spacing:-1px;color:var(--ink)}
+.shop-grid__head .filters{margin-bottom:0}
+.shop-grid [hidden]{display:none!important}
+.shop-grid__family{margin-top:56px}
+.shop-card__was{margin-left:6px;font:600 15px/1 var(--f-body);color:#5c62a3}
+@media (max-width:760px){
+  .shop-grid .sec{padding-top:48px}
+  .shop-grid__title{font-size:40px;line-height:46px}
+}
+
+/* .s-hype__track (css/sec-07-hype.css, loaded after site.css) would win over .s-hype__track--grid: raise specificity here */
+.shop-grid .s-hype__track.s-hype__track--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px;transform:none}
+@media (max-width:1100px){.shop-grid .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.shop-grid .s-hype__track.s-hype__track--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}}
