@@ -14,7 +14,7 @@
   background:#fff repeating-linear-gradient(to bottom,transparent 0 11px,var(--purple-500) 11px 13px,transparent 13px 19.4px) 0 0/9px 100% no-repeat}
 .s-size__ruler::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;
   background:repeating-linear-gradient(to bottom,transparent 0 11px,var(--purple-500) 11px 13px,transparent 13px 97px)}
-.s-size__media--dash{background:var(--purple-100);border:2px dashed var(--purple-500)}
+.s-size__media--dash{background:var(--purple-100)}  /* Figma 16 Dec: dashed placeholder border removed */
 .s-size__tins{position:absolute;left:14.7%;top:10.6%;width:69.4%;height:auto}
 .s-size__ph,.s-size__note{display:inline-block;padding:7px 14px;border-radius:999px;font:800 13px/16px var(--f-body);letter-spacing:1.5px;text-transform:uppercase;color:var(--purple-700);white-space:nowrap}
 .s-size__ph{position:absolute;left:7.5%;bottom:7%;background:#fff}

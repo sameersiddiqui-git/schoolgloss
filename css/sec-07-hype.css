@@ -69,7 +69,7 @@
 .s-hype__tile img{width:35.692px;height:35.692px;animation:sg-wiggle 2s ease-in-out infinite}
 
 /* Gloss shades row (Figma 609:22712): lilac pill bar, 36px under the cards, 72px to the section end */
-.s-hype__in{padding-bottom:72px}
+.s-hype__in{padding-bottom:48px}
 .s-hype__family{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;width:fit-content;max-width:100%;margin-top:36px;padding:18px 28px;border-radius:24px;background:var(--purple-50)}
 .s-hype__fam-h{font:italic 800 24px/1.2 var(--f-display);color:var(--ink);white-space:nowrap}
 .s-hype__shades{display:flex;flex-wrap:wrap;gap:12px 24px}
