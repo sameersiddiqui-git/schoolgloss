@@ -78,7 +78,7 @@
 .s-pen__add.is-added .s-pen__addtxt{animation:s-pen-tick .4s var(--ease-spring)}
 
 /* side tab (bag) — partly off-canvas like the Figma */
-.s-pen__tab{position:absolute;left:calc(50% + 608px);top:300px;width:150px;height:170px;display:block;
+.s-pen__tab{position:absolute;right:-38px;top:300px;transform-origin:100% 0;width:150px;height:170px;display:block;
   animation:s-pen-nudge 2.6s ease-in-out infinite}
 .s-pen__tabtri{position:absolute;left:-10px;top:10px;width:170px;height:150px;transform:rotate(-90deg)}
 .s-pen__tabtri img{width:170px;height:150px;max-width:none}
@@ -100,7 +100,7 @@
   .s-pen__in{grid-template-columns:minmax(0,1fr) 392px minmax(0,1fr);column-gap:36px}
   .s-pen__title{font-size:72px;line-height:76px}
   .s-pen__right{margin-left:0}
-  .s-pen__tab{display:none}
+  .s-pen__tab{scale:.6;top:auto;bottom:20px;transform-origin:100% 100%}
 }
 @media (max-width:1100px){
   .s-pen__in{grid-template-columns:1fr 1fr;row-gap:40px;padding-top:72px;padding-bottom:96px}
@@ -122,3 +122,6 @@
   .s-pen__specs{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
   .s-pen__spec dd{white-space:normal;font-size:22px}
 }
+
+/* bag tab stays pinned to the right edge at every width (Figma), just smaller on small screens */
+@media (max-width:760px){.s-pen__tab{scale:.46;bottom:10px}}

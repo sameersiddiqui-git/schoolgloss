@@ -44,3 +44,13 @@
   .s-bands__tile:hover{transform:scale(1.14) rotate(-8deg)}
   .s-bands__word:hover{transform:skewX(-8deg) translateY(calc(-4 * var(--u)))}
 }
+
+/* Motion (js/sec-10-bands.js): bands ease in from alternating sides once, then drift */
+.s-bands.is-armed .s-bands__band{transform:translateX(calc(var(--in, -1) * 30vw));opacity:0;
+  transition:transform 1.1s var(--ease-out),opacity .7s var(--ease-out)}
+.s-bands.is-armed .s-bands__band:nth-of-type(odd){--in:-1}
+.s-bands.is-armed .s-bands__band:nth-of-type(even){--in:1}
+.s-bands.is-armed .s-bands__band:nth-of-type(2){transition-delay:.08s}
+.s-bands.is-armed .s-bands__band:nth-of-type(3){transition-delay:.16s}
+.s-bands.is-armed .s-bands__band:nth-of-type(4){transition-delay:.24s}
+.s-bands.is-armed.is-on .s-bands__band{transform:none;opacity:1}
