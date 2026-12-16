@@ -6,8 +6,12 @@
 .s-review__card{left:635px;top:161px;width:748.797px;height:432.389px}
 .s-review__union{position:absolute;inset:0;width:100%;height:100%}
 .s-review__slides{position:absolute;left:170px;top:97px;width:560px;height:184px;display:grid}
-.s-review__slide{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transition:opacity .45s var(--ease-out),visibility 0s .45s}
-.s-review__slide.is-active{visibility:visible;opacity:1;transition:opacity .45s var(--ease-out) .1s,visibility 0s}
+.s-review__slides{--dir:1}
+/* auto swipe: incoming quote slides in from the side, outgoing slides away the other way */
+.s-review__slide{grid-area:1/1;display:flex;flex-direction:column;gap:32px;visibility:hidden;opacity:0;transform:translateX(calc(64px * var(--dir)));
+  transition:transform .6s var(--ease-out),opacity .4s ease,visibility 0s .6s}
+.s-review__slide.is-out{transform:translateX(calc(-64px * var(--dir)))}
+.s-review__slide.is-active{visibility:visible;opacity:1;transform:none;transition:transform .7s var(--ease-out) .15s,opacity .5s ease .15s,visibility 0s}
 .s-review__quote{width:492px;font:italic 500 34px/44px var(--f-display);color:var(--ink)}
 .s-review__who{font:700 15px/20px var(--f-body);color:var(--ink)}
 .s-review__quote--long{font-size:30px;line-height:40px}  /* longest review: fits three lines like the others */

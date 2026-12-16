@@ -36,7 +36,8 @@
   --t:translate(0,1.2px);transform:var(--t);transition:transform .7s var(--ease-spring)}
 .s-hype__tri--tilt{--t:translate(0,1.2px) rotate(1.66deg)}
 .s-hype__tri--down{--t:translate(.56px,-8.1px) rotate(180deg)}
-.s-hype__card:hover .s-hype__tri{transform:var(--t) rotate(-6deg) scale(1.06)}
+/* hover: the triangle behind the product spins one third of a turn (lands back on its own shape) */
+.s-hype__card:hover .s-hype__tri,.s-hype__card:focus-within .s-hype__tri{transform:var(--t) rotate(120deg) scale(1.06);transition:transform .8s var(--ease-out)}
 /* Signature: each triangle spins up behind its product as the card reveals */
 .s-hype__card.is-in .s-hype__tri{animation:s-hype-tri 1.1s var(--ease-spring) backwards;animation-delay:calc(var(--d, 0s) + .3s)}
 @keyframes s-hype-tri{from{transform:var(--t) rotate(-140deg) scale(0)}}

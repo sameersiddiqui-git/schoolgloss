@@ -15,14 +15,14 @@ SG.on(SG => {
   // Pager: Figma shows one review with three pager marks. With one slide the marks stay decorative;
   // add more <figure class="s-review__slide"> blocks and they become a working, auto-advancing pager.
   if (slides.length > 1) {
-    const DUR = 7000;
+    const DUR = 5000;
     let i = 0, timer = null, hovered = false;
     pager.removeAttribute('aria-hidden'); pager.setAttribute('role', 'group'); pager.setAttribute('aria-label', 'Choose review');
     pager.innerHTML = '';
     const dots = slides.map((s, k) => {
       s.setAttribute('aria-label', `Review ${k + 1} of ${slides.length}`);
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Show review ${k + 1}`);
-      b.addEventListener('click', () => { go(k); restart(); });
+      b.addEventListener('click', () => { go(k, k < i ? -1 : 1); restart(); });
       pager.appendChild(b); return b;
     });
     if (!SG.reduce) { pager.classList.add('is-live'); pager.style.setProperty('--dur', DUR + 'ms'); }
@@ -30,9 +30,14 @@ SG.on(SG => {
       slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
       dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     };
-    function go(n) {
+    const box = SG.$('[data-review-slides]', root);
+    function go(n, dir) {
       const from = slides[i]; i = (n + slides.length) % slides.length; const to = slides[i];
       if (from === to) return;
+      // swipe: the old quote slides out one way, the new one slides in from the other
+      box.style.setProperty('--dir', dir || 1);
+      slides.forEach(s => s.classList.remove('is-out'));
+      from.classList.add('is-out');
       // restart the fill animation on the active mark
       dots[i].classList.remove('is-active'); void dots[i].offsetWidth;
       show();
@@ -45,19 +50,24 @@ SG.on(SG => {
     }
     function restart() {
       clearInterval(timer);
-      if (SG.reduce || hovered) return;
-      timer = setInterval(() => go(i + 1), DUR);
+      // auto-advance for everyone (reduced-motion users get an instant switch, no slide); off only in ?static screenshots
+      if (document.documentElement.classList.contains('is-static') || hovered) return;
+      timer = setInterval(() => go(i + 1, 1), DUR);
     }
-    root.addEventListener('pointerenter', () => { hovered = true; pager.classList.remove('is-live'); restart(); });
-    root.addEventListener('pointerleave', () => { hovered = false; if (!SG.reduce) pager.classList.add('is-live'); restart(); });
+    // pause only while the reader is on the quote card (not the whole section)
+    const cardEl = SG.$('.s-review__card', root);
+    cardEl.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hovered = true; restart(); });
+    cardEl.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; hovered = false; restart(); });
+    root.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; hovered = true; restart(); });  // keyboard focus only; a dot click keeps it rolling
+    root.addEventListener('focusout', () => { hovered = false; restart(); });
     // swipe on the quote card
     let x0 = null;
     const card = SG.$('.s-review__card', root);
     card.addEventListener('pointerdown', e => { x0 = e.clientX; });
-    card.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) { go(i + (e.clientX < x0 ? 1 : -1)); restart(); } x0 = null; });
+    card.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) { go(i + (e.clientX < x0 ? 1 : -1), e.clientX < x0 ? 1 : -1); restart(); } x0 = null; });
     root.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { go(i + 1); restart(); }
-      if (e.key === 'ArrowLeft') { go(i - 1); restart(); }
+      if (e.key === 'ArrowRight') { go(i + 1, 1); restart(); }
+      if (e.key === 'ArrowLeft') { go(i - 1, -1); restart(); }
     });
     show(); restart();
   }
