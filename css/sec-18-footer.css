@@ -43,6 +43,9 @@
 .s-foot__drop--splash .s-foot__wig:hover{transform:scale(1.1) rotate(10deg)}
 .s-foot__drop--tri .s-foot__wig:hover{transform:translateY(-10px)}
 .s-foot__drop--pencil .s-foot__wig:hover{transform:translateX(-14px) rotate(-3deg)}
+/* grab & throw (js/sec-18-footer.js) */
+.s-foot__drop{will-change:transform}
+.s-foot__drop.is-grab .s-foot__wig{transform:scale(1.06)!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45))}
 @keyframes s-foot-wiggle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(11deg) scale(1.08)}60%{transform:rotate(-7deg) scale(1.05)}80%{transform:rotate(4deg)}}
 
 @media (max-width:1439px){
