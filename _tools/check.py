@@ -22,7 +22,7 @@ for p in pages:
             bad.append((p, f'{m[0]}#{m[1]} (missing id)'))
 for c in glob.glob('css/*.css') + glob.glob('js/*.js'):
     s = open(c, encoding='utf-8').read()
-    for m in re.findall(r'(?:url\(|["\'])(\.\./)?(assets/[^)"\']+)', s):
+    for m in re.findall(r'(?:url\(|["\'])(\.\./)?(assets/[^)"\'?]+)', s):
         used.add(os.path.normpath(m[1]))
         if not os.path.exists(m[1]):
             bad.append((c, m[1]))

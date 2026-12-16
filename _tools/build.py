@@ -38,6 +38,8 @@ def build(pid, cfg):
                 if os.path.exists(os.path.join(R, p)) and p not in lst:
                     lst.append(p)
     html = '\n'.join(body)
+    # cache-bust local images too (CSS/JS already carry ?v=): a changed asset with the same name shows up without a hard refresh
+    html = re.sub(r'((?:src|href)=")(assets/[^"?#]+)"', lambda m: f'{m.group(1)}{m.group(2)}?v={v}"', html)
     nav = cfg.get('nav', pid)
     html = html.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
     html = html.replace('{{page}}', pid)
